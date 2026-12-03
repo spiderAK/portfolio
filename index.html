@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio</title>
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono&display=swap">
+<style>
+/* Layout: fixed side menu on desktop, top bar on phones; stacked sections. Single dark look. */
+:root{color-scheme:dark;--bg:#12161b;--alt:#181e25;--card:#212934;--line:#313c49;--fg:#edf1f5;--mute:#a5b1bf;--acc:#2cc7b0;
+--head:Sora,system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:16px/1.65 var(--body)}
+a{color:inherit}:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+aside{position:fixed;top:0;bottom:0;left:0;width:250px;background:var(--alt);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:18px;padding:calc(30px + env(safe-area-inset-top,0px)) 16px 24px;overflow-y:auto;z-index:5}
+.av{position:relative;width:112px;height:112px;flex:none;border-radius:50%;border:2px solid var(--acc);display:grid;place-items:center;font:700 30px var(--head);overflow:hidden}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+aside b{font:700 17px/1.35 var(--head);text-align:center}
+nav{display:flex;flex-direction:column;align-items:center;gap:8px;margin-block:auto}
+nav a{text-decoration:none;color:var(--mute);padding:3px 8px}nav a:hover,nav a.on{color:var(--acc)}
+aside>a{font-size:14px;color:var(--mute)}
+main{margin-left:250px}
+section{padding-block:72px;border-bottom:1px solid var(--line);scroll-margin-top:0}
+section:nth-of-type(even){background:var(--alt)}
+.w{max-width:940px;margin:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4{font-family:var(--head);line-height:1.25;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.5vw,58px)}h2{font-size:30px;text-align:center;margin-bottom:40px}
+h2::after{content:"";display:block;width:56px;height:3px;background:var(--acc);margin:12px auto 0}
+h3{font-size:20px;margin:40px 0 18px}h4{font-size:16px;margin-bottom:6px}
+p{margin:0 0 12px}.mute{color:var(--mute)}.acc{color:var(--acc)}
+#home{min-height:560px;display:flex;align-items:center;text-align:center;background:radial-gradient(circle at 50% 35%,var(--card),var(--bg) 70%)}
+.typed{font:500 clamp(19px,3vw,28px) var(--head);color:var(--acc);min-height:1.6em;margin-block:14px}
+.btn{display:inline-block;margin:10px 6px 0;padding:10px 24px;border:1px solid var(--acc);border-radius:30px;text-decoration:none;font:500 15px var(--body);background:none;color:var(--fg);cursor:pointer}
+.btn.f,.btn[aria-pressed=true]{background:var(--acc);color:var(--bg)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.about{grid-template-columns:3fr 2fr;gap:32px}
+dl{margin:0}dl div{border-bottom:1px solid var(--line);padding-block:9px;overflow-wrap:anywhere}dt{font-weight:500;display:inline;margin-right:8px}dd{display:inline;margin:0;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px;text-align:center}
+.stats b{display:block;font:700 32px var(--head);color:var(--acc)}
+.card{background:var(--card);border-radius:8px;padding:22px;min-width:0}
+.card p:last-child{margin:0}
+.tag{font:13px var(--mono);color:var(--acc);display:block;margin-bottom:8px}
+ul{padding-left:18px;margin:0}li{margin-bottom:7px}
+.stack{display:grid;gap:18px;align-content:start}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{border:1px solid var(--line);border-radius:4px;padding:3px 10px;font-size:14px}
+.filter{display:flex;flex-wrap:wrap;justify-content:center;margin:-10px 0 26px}
+canvas{width:100%;aspect-ratio:2/1;display:block;background:var(--bg);border-radius:6px;margin-top:12px}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding-block:12px}
+.row a{overflow-wrap:anywhere}.row .btn{margin:0;padding:5px 16px}
+footer{padding-block:26px;text-align:center;color:var(--mute);font-size:14px}
+@media(max-width:860px){
+aside{position:sticky;top:env(safe-area-inset-top,0px);bottom:auto;width:auto;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:6px;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line)}
+aside .av,aside>a{display:none}nav{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:0;font-size:14px;width:100%}
+main{margin-left:0}section{scroll-margin-top:100px;padding-block:52px}.two,.about{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.shot{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;margin-bottom:14px}.go{margin:14px 0 0}
+#map{aspect-ratio:2/1;margin-top:0}.hav,#menu,.mname{display:none}
+@media(max-width:860px){
+aside{flex-wrap:nowrap;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:10px;padding:10px 16px;overflow:visible}
+aside .av{display:grid;width:42px;height:42px;font-size:14px}aside b{font-size:14px;flex:1;min-width:0;text-align:left}
+#menu{display:block;margin:0;padding:6px 16px}aside nav{display:none;width:100%;flex-direction:column;align-items:stretch;margin:0}aside.open nav{display:flex}aside nav a{padding:9px 4px;border-top:1px solid var(--line);font-size:15px}
+#home{min-height:0}.av.hav{display:grid;width:168px;height:168px;margin:0 auto 20px;font-size:40px}section{scroll-margin-top:70px}#map{aspect-ratio:1}.btn{padding-block:10px}}
+</style>
+</head>
+<body>
+<aside><div class="av"><span class="ini"></span></div><b data-name></b><button class="btn" id="menu" aria-expanded="false">Menu</button>
+<nav><a href="#home">Home</a><a href="#about">About Me</a><a href="#services">What I Do</a><a href="#resume">Resume</a><a href="#portfolio">Projects</a><a href="#research">Research</a><a href="#contact">Contact</a></nav>
+<a id="li" target="_blank" rel="noopener">LinkedIn</a></aside>
+<main>
+<section id="home" style="background:radial-gradient(circle at 50% 35%,var(--card),var(--bg) 70%)"><div class="w" style="width:100%"><div class="av hav"><span class="ini"></span></div><p class="mute">Welcome</p><h1>I'm <span data-name></span></h1><div class="typed" id="typed"></div><p class="mute" id="loc"></p><a class="btn f" href="#contact">Hire me</a><a class="btn" href="#portfolio">See my work</a></div></section>
+<section id="about"><div class="w"><h2>About Me</h2><div class="two about"><div><h4 id="headline" style="font-size:22px;margin-bottom:14px"></h4><div id="abouttext"></div><div id="cv"></div></div><dl id="facts"></dl></div><div class="stats" id="stats"></div></div></section>
+<section id="services"><div class="w"><h2>What I Do</h2><div class="two" id="svc"></div></div></section>
+<section id="resume"><div class="w"><h2>Resume</h2><div class="two"><div class="stack"><h3 style="margin:0">Experience</h3><div class="stack" id="exp"></div></div><div class="stack"><h3 style="margin:0">Education</h3><div class="stack" id="edu"></div><h3 style="margin:10px 0 0">Certifications</h3><div class="card"><ul class="mute" id="cert"></ul></div></div></div><h3>Skills</h3><div class="two" id="skills"></div></div></section>
+<section id="portfolio"><div class="w"><h2>Projects</h2><div id="plist"><div class="filter" id="filter"></div><div class="two" id="projects"></div></div><div id="gis" hidden><button class="btn" id="back" style="margin:0 0 18px">Back to all projects</button><h3 style="margin-top:0">GIS Portfolio</h3><div class="card" style="margin-bottom:18px"><h4>Contact tracing map demo</h4><p class="mute">Randomly generated data. No real people or locations.</p><div class="filter" style="justify-content:flex-start;margin:0 -6px 14px"><button class="btn" data-m="f" aria-pressed="false">Follow-ups</button><button class="btn" data-m="i" aria-pressed="false">Index cases</button><button class="btn" data-m="b" aria-pressed="true">75 m buffers</button><button class="btn" data-m="s" aria-pressed="false">Suspect and confirmed</button></div><canvas id="map" role="img" aria-label="Demo map of two fictional districts"></canvas><p class="mute" id="key" style="font-size:14px;margin-top:10px"></p></div><div class="two" id="gisitems"></div></div></div></section>
+<section id="research"><div class="w"><h2>Research</h2><div class="stack" id="res"></div></div></section>
+<section id="contact"><div class="w"><h2>Get in Touch</h2><div id="contacts"></div></div></section>
+<footer>© <span data-name></span></footer>
+</main>
+<script>
+// Yahan sirf ek baar apni Google Sheet ka link paste karein
+const SHEET_URL = "https://docs.google.com/spreadsheets/d/1Pbe8dOi5Bl-hJjcP9oCKWGv7SAqUplzgAjkrQVuxSu0/edit?usp=sharing";
+
+const DEFAULT = [["profile", "name", "", "", "Aman Kumar Srivastava", "", ""], ["profile", "role", "", "", "MIS & IT Officer", "", ""], ["profile", "location", "", "", "Mirzapur, Uttar Pradesh", "", ""], ["profile", "headline", "", "", "MIS and IT professional in the development and NGO sector", "", ""], ["profile", "email", "", "", "srivastaaman870@gmail.com", "", ""], ["profile", "phone", "", "", "+91 85430 37453", "", ""], ["profile", "linkedin", "", "", "https://linkedin.com/in/aman-kumar-srivastava-1112bb275", "", ""], ["profile", "address", "", "", "Mirzapur, Uttar Pradesh 231302", "", ""], ["profile", "languages", "", "", "Hindi, English", "", ""], ["profile", "photo", "", "", "profile.jpg", "", ""], ["profile", "cv", "", "", "", "", ""], ["typed", "MIS & IT Officer", "", "", "", "", ""], ["typed", "Data Analyst", "", "", "", "", ""], ["typed", "GIS Mapper", "", "", "", "", ""], ["typed", "Python & Dashboard Builder", "", "", "", "", ""], ["about", "", "", "", "I have 2+ years of experience, growing from Finance & Admin work in Chandauli to Finance, Admin & GIS-IT Officer and now MIS & IT Officer at NLR India Foundation.", "", ""], ["about", "", "", "", "I work on field data systems, data quality, reporting, dashboards and digital data collection. I validate and reconcile field records, build follow-up systems and support field teams.", "", ""], ["stat", "2+", "", "", "Years of experience", "", ""], ["stat", "6", "", "", "Countries in the PEP++ research project", "", ""], ["stat", "2", "", "", "Research papers", "", ""], ["stat", "4", "", "", "Certifications", "", ""], ["service", "MIS and database management", "", "", "Project data systems that keep field information complete, consistent and timely.", "", ""], ["service", "Data quality and Python automation", "", "", "Cleaning, validation and reconciliation of large datasets with pandas and openpyxl.", "", ""], ["service", "Dashboards and reporting", "", "", "Reports and visualizations in Excel, Power BI, Google Sheets and Looker Studio.", "", ""], ["service", "Digital data collection", "", "", "KoboToolbox and REDCap forms, data extraction, REDCap API and monitoring.", "", ""], ["service", "GIS and mapping", "", "", "Block-level maps and hotspot visualizations using QGIS and field coordinates.", "", ""], ["service", "IT and field support", "", "", "Troubleshooting apps, data workflows and connectivity on Linux and Windows.", "", ""], ["experience", "MIS & IT Officer", "NLR India Foundation", "May 2024 – Present", "Manage MIS and data systems for large-scale field programmes. | Run daily Google Sheets follow-up systems with barcode tracking, last-dose dates and status checks. | Analyse follow-up and case/contact datasets and resolve errors with field teams. | Support data management and monitoring for the PEP++ study. | Developed a 75-metre circle Android app for field teams.", "", ""], ["experience", "Finance, Admin & GIS-IT Officer", "NLR India Foundation", "Earlier role", "Second stage of my progression, adding GIS and IT work to finance and administration.", "", ""], ["experience", "Finance & Admin", "NLR India Foundation, Chandauli", "Earlier role", "Supported finance and administration needs for field operations.", "", ""], ["education", "Master of Computer Applications (MCA)", "Galgotias University", "2024", "", "", ""], ["education", "Bachelor of Computer Applications (BCA)", "Veer Bahadur Singh Purvanchal University", "2021", "", "", ""], ["certification", "Palo Alto Networks Cybersecurity Virtual Internship", "", "", "", "", ""], ["certification", "Cisco Cybersecurity Essentials", "", "", "", "", ""], ["certification", "IBM Cybersecurity Fundamentals", "", "", "", "", ""], ["certification", "Juniper Networks JNCIA-Junos", "", "", "", "", ""], ["skill", "Office and reporting", "", "", "Advanced Excel,Word,PowerPoint,Google Sheets,Power BI,Looker Studio", "", ""], ["skill", "Data collection", "", "", "KoboToolbox,REDCap,Google Forms,Microsoft Forms", "", ""], ["skill", "Database and programming", "", "", "SQL,MySQL concepts,Python,pandas,openpyxl,Bash,REST / REDCap API", "", ""], ["skill", "GIS", "", "", "QGIS,GPX Viewer,Coordinate data,Spatial analysis,Map preparation", "", ""], ["skill", "Systems", "", "", "Linux,Ubuntu,Windows,CLI,TCP/IP,DNS,SSH,Git", "", ""], ["skill", "Security", "", "", "Kali Linux,Parrot OS,Nmap,Wireshark,Burp Suite,Metasploit", "", ""], ["research", "Efficient Mechanism for Human Stress Detection using Machine Learning", "", "IJERCSE · Vol. 10, Issue 9, pp. 23-26 · September 2023", "Co-authored with Ashish Pandey and Adarsh Tripathi. Stress detection from physiological and demographic features, including SVM classification. Online ISSN 2394-2320.", "", ""], ["research", "Literature Survey on Keylogger", "", "Cybersecurity and privacy", "Review of software, hardware and wireless keyloggers, their risks, detection, prevention and ethical use.", "", ""], ["project", "GIS Portfolio", "GIS", "QGIS · Mapping", "Maps and spatial work: buffer analysis, block-level hotspot maps and follow-up mapping.", "", "#gis"], ["project", "Geo Positioning Data: 75 m Circle App", "GIS, Apps", "Android", "Android app that helps field teams assess and map index cases within a 75 metre circle during campaign activities.", "", ""], ["project", "TIFA MIS Data Entry System", "Data & MIS, Apps", "Google Sheets · Apps Script · Netlify", "Mobile-friendly data entry system for TB screening camps, with role-based access and follow-up updates.", "", ""], ["project", "PEP++ Study", "Data & MIS", "Research project", "Data management and monitoring for a project implemented across 6 countries: follow-up tracking, consolidation, quality checks and summaries.", "", ""], ["project", "Field Follow-up MIS", "Data & MIS", "Google Sheets", "Daily follow-up system with barcode tracking, last-dose capture and automated status classification.", "", ""], ["project", "Programme Dashboards", "Data & MIS", "Dashboards", "DS/PC monitoring dashboards and periodic programme summaries.", "", ""], ["project", "Data Processing and Validation", "Data & MIS", "Python", "Utilities that find missing values, duplicates, invalid formats and inconsistent records.", "", ""], ["project", "Linux and Cybersecurity Practice", "Tech & Security", "Lab practice", "Hands-on labs on Kali Linux and Parrot OS with Nmap, Wireshark, Burp Suite and Metasploit.", "", ""], ["gis", "Buffer analysis", "", "QGIS", "75 metre circles around index case locations to see what falls nearby.", "", ""], ["gis", "Block-level hotspot maps", "", "QGIS", "Hotspot visualizations from field coordinates that support programme monitoring.", "", ""], ["gis", "Field planning maps", "", "Coordinates · GPX", "Spatial outputs that help field teams plan their work.", "", ""]];
+const $=(s,r=document)=>[...r.querySelectorAll(s)], el=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const list=(s,sep=',')=>s.split(sep).map(x=>x.trim()).filter(Boolean);
+const web=s=>/^https?:\/\//i.test(s)||/^[\w .\/-]+$/.test(s)?s:'';
+function parseCSV(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){r.push(f);f=''}else if(c==='\n'){r.push(f);rows.push(r);r=[];f=''}else if(c!=='\r')f+=c}if(f||r.length){r.push(f);rows.push(r)}return rows}
+function toRows(t){const [h,...b]=parseCSV(t),k=h.map(x=>x.trim().toLowerCase());if(!['section','title','subtitle','tag','text'].every(n=>k.includes(n)))throw Error('columns');return b.map(r=>Object.fromEntries(k.map((n,i)=>[n,(r[i]||'').trim()]))).filter(o=>o.section)}
+let roles=[];
+function card(r){const img=r.image&&web(r.image)?`<a href="${esc(r.image)}" target="_blank" rel="noopener"><img class="shot" src="${esc(r.image)}" alt="${esc(r.title)}" onerror="this.parentNode.remove()"></a>`:'';
+const l=r.link||'',btn=l==='#gis'?'<a class="btn f go" href="#gis">View GIS portfolio</a>':/^https?:\/\//i.test(l)?`<a class="btn go" href="${esc(l)}" target="_blank" rel="noopener">Open project</a>`:'';
+return `<div class="card">${img}<span class="tag">${esc(r.tag)}</span><h4>${esc(r.title)}</h4><p class="mute">${esc(r.text)}</p>${btn}</div>`}
+function render(rows){
+const by=s=>rows.filter(r=>r.section.toLowerCase()===s);
+const p=Object.fromEntries(by('profile').map(r=>[r.title.toLowerCase(),r.text])),name=p.name||'';
+document.title=name||'Portfolio';
+$('[data-name]').forEach(e=>e.textContent=name);
+$('.ini').forEach(e=>e.textContent=name.split(/\s+/).map(w=>w[0]||'').join('').slice(0,3));
+$('.av').forEach(av=>{$('img',av).forEach(i=>i.remove());if(p.photo&&web(p.photo)){const i=new Image();i.alt=name;i.onerror=()=>i.remove();i.src=p.photo;av.append(i)}});
+el('loc').textContent=p.location?'Based in '+p.location:'';
+el('headline').textContent=p.headline||'';
+el('abouttext').innerHTML=by('about').map(r=>`<p class="mute">${esc(r.text)}</p>`).join('');
+el('facts').innerHTML=[['Name',name],['Role',p.role],['Email',p.email],['From',p.location],['Languages',p.languages]].filter(x=>x[1]).map(([a,b])=>`<div><dt>${a}:</dt><dd>${esc(b)}</dd></div>`).join('');
+el('cv').innerHTML=/^https?:/i.test(p.cv||'')?`<a class="btn f" href="${esc(p.cv)}" target="_blank" rel="noopener">Download CV</a>`:'';
+el('stats').innerHTML=by('stat').map(r=>`<div><b>${esc(r.title)}</b>${esc(r.text)}</div>`).join('');
+el('svc').innerHTML=by('service').map(r=>`<div class="card"><h4>${esc(r.title)}</h4><p class="mute">${esc(r.text)}</p></div>`).join('');
+const job=r=>{const b=list(r.text,'|');return `<div class="card"><span class="tag">${esc(r.tag)}</span><h4>${esc(r.title)}</h4><p class="acc">${esc(r.subtitle)}</p>${b.length>1?`<ul class="mute">${b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<p class="mute">${esc(r.text)}</p>`}</div>`};
+el('exp').innerHTML=by('experience').map(job).join('');
+el('edu').innerHTML=by('education').map(job).join('');
+el('cert').innerHTML=by('certification').map(r=>`<li>${esc(r.title)}</li>`).join('');
+el('skills').innerHTML=by('skill').map(r=>`<div class="card"><h4>${esc(r.title)}</h4><div class="chips">${list(r.text).map(s=>`<span>${esc(s)}</span>`).join('')}</div></div>`).join('');
+const pr=by('project'),cats=[...new Set(pr.flatMap(r=>list(r.subtitle)))];
+el('filter').innerHTML=['All',...cats].map((c,i)=>`<button class="btn" aria-pressed="${!i}">${esc(c)}</button>`).join('');
+el('projects').innerHTML=pr.map(card).join('');
+el('gisitems').innerHTML=by('gis').map(card).join('');
+$('button',el('filter')).forEach((b,i)=>b.onclick=()=>{$('button',el('filter')).forEach(o=>o.setAttribute('aria-pressed',o===b));[...el('projects').children].forEach((c,j)=>c.hidden=i>0&&!list(pr[j].subtitle).includes(cats[i-1]))});
+el('res').innerHTML=by('research').map(r=>`<div class="card"><span class="tag">${esc(r.tag)}</span><h4>${esc(r.title)}</h4><p class="mute">${esc(r.text)}</p></div>`).join('');
+const line=(label,val,href,copy)=>val?`<div class="row"><span>${label}: ${href?`<a href="${esc(href)}" target="_blank" rel="noopener">${esc(val)}</a>`:esc(val)}</span>${copy?`<button class="btn" data-copy="${esc(val)}">Copy</button>`:''}</div>`:'';
+const li=/^https?:/i.test(p.linkedin||'')?p.linkedin:'';
+el('contacts').innerHTML=line('Email',p.email,p.email&&'mailto:'+p.email,1)+line('Phone',p.phone,p.phone&&'tel:'+p.phone.replace(/\s/g,''),1)+line('LinkedIn',li,li)+line('Address',p.address);
+el('li').hidden=!li;el('li').href=li;
+$('[data-copy]').forEach(b=>b.onclick=()=>navigator.clipboard.writeText(b.dataset.copy).then(()=>b.textContent='Copied').catch(()=>b.textContent='Select the text'));
+roles=by('typed').map(r=>r.title);if(!roles.length)roles=[p.role||''];el('typed').textContent=roles[0];
+}
+const def=DEFAULT.map(r=>Object.fromEntries(['section','title','subtitle','tag','text','image','link'].map((k,i)=>[k,r[i]])));
+const id=(SHEET_URL.match(/\/d\/([\w-]+)/)||[])[1];
+let saved;try{saved=id&&JSON.parse(localStorage.getItem('pf:'+id))}catch(e){}
+render(saved||def);
+if(id)fetch(`https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&headers=1&sheet=Data&t=${Date.now()}`).then(r=>{if(!r.ok)throw Error(r.status);return r.text()}).then(t=>{const d=toRows(t);render(d);try{localStorage.setItem('pf:'+id,JSON.stringify(d))}catch(e){}}).catch(e=>console.warn('Sheet load nahi hui:',e.message));
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let i=0,n=0,d=1;(function t(){const s=roles[i%roles.length]||'';n+=d;el('typed').textContent=s.slice(0,n)||' ';let w=d<0?40:80;if(d>0&&n>=s.length){d=-1;w=1700}else if(d<0&&n<=0){d=1;i++}setTimeout(t,w)})()}
+
+function gis(on){el('gis').hidden=!on;el('plist').hidden=on;if(on)draw()}
+document.addEventListener('click',e=>{const a=e.target.closest('a'),n=document.querySelector('aside'),m=el('menu');
+if(a&&a.getAttribute('href')==='#gis'){e.preventDefault();gis(true);el('portfolio').scrollIntoView()}
+if(e.target.id==='back'){gis(false);el('portfolio').scrollIntoView()}
+if(e.target===m)n.classList.toggle('open');else if(a)n.classList.remove('open');m.setAttribute('aria-expanded',n.classList.contains('open'))});
+let mode='b',seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647,pts=[];
+[.27,.73].forEach((cx,k)=>{for(let i=0;i<200;i++){const a=rnd()*6.283,q=Math.sqrt(rnd()),v=rnd();pts.push({k,x:cx+Math.cos(a)*q*.2,y:.54+Math.sin(a)*q*.38,idx:i<30,st:i>=30&&v<.03?2:i>=30&&v<.08?1:0})}});
+function draw(){const c=el('map'),W=c.clientWidth,H=c.clientHeight;if(!W)return;const d=devicePixelRatio||1;c.width=W*d;c.height=H*d;const x=c.getContext('2d');x.scale(d,d);
+const A='#f0b44c',T='#2cc7b0',dot=(q,col,r)=>{x.fillStyle=col;x.beginPath();x.arc(q.x*W,q.y*H,r,0,7);x.fill()};
+x.fillStyle='#edf1f5';x.font='13px sans-serif';x.textAlign='center';x.fillText('District A',.27*W,18);x.fillText('District B',.73*W,18);
+pts.forEach(q=>{if(mode==='f'){if(!q.idx)dot(q,q.k?A:T,2)}else if(mode==='i'){if(q.idx)dot(q,A,3.5)}else if(mode==='b'){if(q.idx){x.globalAlpha=.15;dot(q,A,W*.022);x.globalAlpha=1;x.strokeStyle=A;x.stroke();dot(q,A,2.5)}else dot(q,T,1.4)}else dot(q,q.st===2?'#f2706a':q.st?A:'#44525f',q.st?4:1.5)});
+el('key').textContent={f:'Follow-ups: District A teal, District B amber',i:'Index cases',b:'Amber: index case with buffer (not to scale). Teal: contacts',s:'Amber: suspect. Red: confirmed'}[mode]}
+$('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;$('[data-m]').forEach(o=>o.setAttribute('aria-pressed',o===b));draw()});
+addEventListener('resize',draw);if(location.hash==='#gis'){gis(true);el('portfolio').scrollIntoView()}
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});$('section').forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
