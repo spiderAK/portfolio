@@ -116,7 +116,7 @@ $('.av').forEach(av=>{$('img',av).forEach(i=>i.remove());if(p.photo&&web(p.photo
 el('loc').textContent=p.location?'Based in '+p.location:'';
 el('headline').textContent=p.headline||'';
 el('abouttext').innerHTML=by('about').map(r=>`<p class="mute">${esc(r.text)}</p>`).join('');
-el('facts').innerHTML=[['Name',name],['Role',p.role],['Email',p.email],['From',p.hometown],['Languages',p.languages]].filter(x=>x[1]).map(([a,b])=>`<div><dt>${a}:</dt><dd>${esc(b)}</dd></div>`).join('');
+el('facts').innerHTML=[['Name',name],['Role',p.role],['Email',p.email],['Current Location',p.hometown],['Languages',p.languages]].filter(x=>x[1]).map(([a,b])=>`<div><dt>${a}:</dt><dd>${esc(b)}</dd></div>`).join('');
 el('cv').innerHTML=/^https?:/i.test(p.cv||'')?`<a class="btn f" href="${esc(p.cv)}" target="_blank" rel="noopener">Download CV</a>`:'';
 el('stats').innerHTML=by('stat').map(r=>`<div><b>${esc(r.title)}</b>${esc(r.text)}</div>`).join('');
 el('svc').innerHTML=by('service').map(r=>`<div class="card"><h4>${esc(r.title)}</h4><p class="mute">${esc(r.text)}</p></div>`).join('');
