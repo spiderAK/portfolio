@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portfolio</title>
+<meta name="description" content="Personal portfolio: projects, experience and contact details.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* Layout: floating pill menu on top, big condensed headings, numbered project cards, timeline, orange quote card. Black and orange only. */
+:root{--bg:#0a0a0b;--panel:#111113;--panel2:#16161a;--line:#232328;--fg:#f4f4f1;--soft:#d6d6d1;--mute:#97979f;--acc:#ff4d17;
+--disp:Anton,Impact,"Arial Narrow",sans-serif;--body:Inter,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 var(--body);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;
+-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 30%,#000 10%,transparent 75%)}
+[hidden]{display:none!important}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+h1,h2,h3,h4,p,ul{margin:0}
+ul{padding:0;list-style:none}
+.wrap{max-width:1180px;margin:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+section{padding-block:clamp(72px,10vw,120px);scroll-margin-top:20px}
+.k{font:500 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin-bottom:16px}
+.h{font:400 clamp(44px,8vw,104px)/.92 var(--disp);text-transform:uppercase;text-wrap:balance}
+.h em{display:block;font-style:normal;color:var(--acc)}
+.mute{color:var(--mute)}
+
+/* nav */
+.nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:6px;padding:6px;border:1px solid var(--line);border-radius:999px;background:rgba(17,17,19,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);max-width:calc(100% - 24px)}
+.logo{width:36px;height:36px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font:700 12px var(--mono);color:#fff;text-decoration:none;flex:none}
+.links{display:flex;align-items:center;gap:2px}
+.links a{padding:7px 14px;border-radius:999px;font-size:14px;color:var(--mute);text-decoration:none;white-space:nowrap}
+.links a:hover{color:var(--fg)}
+.links a.on{background:#202026;color:var(--fg)}
+.links a.cvb{border:1px solid var(--acc);color:var(--acc);margin-left:4px}
+#menu{display:none;font:500 13px var(--mono);color:var(--fg);background:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+
+/* hero */
+#home{padding-top:clamp(110px,14vw,150px);padding-bottom:60px}
+.hero{position:relative}
+.big{font:400 clamp(56px,14.5vw,210px)/.9 var(--disp);color:var(--acc);text-transform:uppercase;letter-spacing:.005em;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.hello{font:500 14px var(--mono);margin-top:clamp(20px,3vw,40px);animation:rise .8s .15s cubic-bezier(.2,.8,.2,1) both}
+.name{font:400 clamp(60px,10.5vw,150px)/.88 var(--disp);text-transform:uppercase;margin-top:10px;position:relative;z-index:2;animation:rise .9s .25s cubic-bezier(.2,.8,.2,1) both}
+.name span{display:block}
+.role{font:400 clamp(22px,3.2vw,38px)/1.1 var(--disp);color:var(--acc);text-transform:uppercase;margin-top:18px;min-height:1.2em;letter-spacing:.01em}
+.role::after{content:"";display:inline-block;width:.08em;height:.9em;margin-left:5px;background:var(--acc);vertical-align:-.1em;animation:blink 1s steps(1) infinite}
+.intro{max-width:44ch;color:var(--soft);margin-top:20px;font-size:17px;position:relative;z-index:2}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;position:relative;z-index:2}
+.btn{font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:14px 22px;border-radius:6px;text-decoration:none;border:1px solid var(--line);background:var(--panel2);color:var(--fg);cursor:pointer}
+.btn.o{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:hover{border-color:var(--acc)}
+.based{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:22px}
+.me{position:absolute;right:0;bottom:0;width:min(38%,430px);aspect-ratio:4/5;object-fit:cover;object-position:top;z-index:1;
+-webkit-mask-image:radial-gradient(ellipse 65% 70% at 50% 42%,#000 50%,transparent 100%);mask-image:radial-gradient(ellipse 65% 70% at 50% 42%,#000 50%,transparent 100%)}
+.stats{display:flex;flex-wrap:wrap;gap:20px 56px;margin-top:56px;position:relative;z-index:2}
+.stats b{display:block;font:400 clamp(34px,4.4vw,52px)/1 var(--disp);color:var(--acc)}
+.stats span{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+@keyframes rise{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes blink{50%{opacity:0}}
+
+/* work */
+.whead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:40px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.fb{font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--mute);cursor:pointer}
+.fb:hover{color:var(--fg);border-color:var(--mute)}
+.fb[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pc{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:26px;display:flex;flex-direction:column;gap:14px;min-width:0;transition:border-color .2s,transform .2s}
+.pc:hover{border-color:var(--acc);transform:translateY(-3px)}
+.pc .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.num{font:400 28px/1 var(--disp);color:var(--acc)}
+.cat{font:500 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-align:right}
+.pc h3{font:400 clamp(28px,3.2vw,38px)/1 var(--disp);text-transform:uppercase;overflow-wrap:anywhere}
+.pc h3 a{text-decoration:none}
+.pc h3 a::after{content:"";position:absolute;inset:0;border-radius:10px}
+.pc p{color:var(--soft)}
+.bl{display:grid;gap:7px}
+.bl li{position:relative;padding-left:16px;color:var(--mute);font-size:14.5px}
+.bl li::before{content:"";position:absolute;left:2px;top:.62em;width:5px;height:5px;background:var(--acc);border-radius:1px}
+.shot{display:block;width:100%;height:auto;max-height:240px;object-fit:contain;background:var(--bg);border-radius:6px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:400 11.5px var(--mono);padding:4px 10px;border:1px solid var(--line);border-radius:4px;color:var(--mute);background:#0d0d0f}
+.acts{display:flex;gap:8px;align-items:center}
+.bx{font:600 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border:1px solid var(--line);border-radius:4px;color:var(--mute);text-decoration:none;position:relative;z-index:2;background:none}
+.bx.o{color:var(--acc);border-color:transparent;padding-inline:4px}
+a.bx:hover{border-color:var(--acc);color:var(--fg)}
+.empty{color:var(--mute);padding:30px 0}
+
+/* detail */
+.dt .tt{font:400 clamp(44px,8vw,96px)/.95 var(--disp);text-transform:uppercase;margin:12px 0 20px;overflow-wrap:anywhere}
+.dt .lead{font-size:clamp(18px,2.2vw,22px);color:var(--fg);max-width:60ch}
+.dt .body{display:grid;gap:14px;margin-top:20px;max-width:68ch;color:var(--soft)}
+.dt .btns{margin-top:24px}
+.gal{columns:2 300px;column-gap:16px;margin-top:20px}
+.gal img{display:block;width:100%;height:auto;margin:0 0 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);cursor:zoom-in;break-inside:avoid}
+.dt h4{font:500 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin-top:44px}
+#lb{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.94);display:grid;place-items:center;padding:16px;cursor:zoom-out}
+#lb img{max-width:100%;max-height:100%;object-fit:contain}
+
+/* journey */
+.jgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px 64px;align-items:start}
+.bigstat{font:400 clamp(110px,16vw,220px)/.9 var(--disp);color:var(--acc);margin-top:28px}
+.bigstat+p{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:8px}
+.sub{font:500 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
+.jl{display:grid}
+.jl+.sub{margin-top:36px}
+.jr{border-top:1px solid var(--line)}
+.jr:last-child{border-bottom:1px solid var(--line)}
+.jr summary,.jr .sum{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:start;padding:20px 0;list-style:none;cursor:pointer}
+.jr .sum{cursor:default}
+details.jr>summary{grid-template-columns:minmax(0,1fr) auto 18px}
+summary::-webkit-details-marker{display:none}
+.jr h4{font:600 19px/1.3 var(--body)}
+.jr p{color:var(--mute);font-size:15px}
+.yr{font:400 clamp(20px,2.4vw,28px)/1.1 var(--disp);color:var(--acc);text-transform:uppercase;text-align:right;letter-spacing:.01em}
+.pm{font:500 20px/1 var(--mono);color:var(--mute);transition:transform .2s}
+details[open] .pm{transform:rotate(45deg);color:var(--acc)}
+.jr .bl{padding:0 0 22px;max-width:62ch}
+
+/* about */
+.acols{columns:2 320px;column-gap:48px;margin-top:40px;color:var(--soft);font-size:17px}
+.acols p{break-inside:avoid;margin-bottom:16px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 36px;margin-top:20px}
+.facts div{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.facts b{display:block;font:500 15px var(--body);letter-spacing:0;text-transform:none;color:var(--fg);margin-top:2px;overflow-wrap:anywhere}
+.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:48px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:26px;min-width:0}
+.box .k{margin-bottom:18px;color:var(--mute)}
+.box h5{font:600 15px var(--body);margin:0 0 2px}
+.box .it{margin-bottom:16px}
+.box .it p{color:var(--mute);font-size:14.5px}
+.sg{margin-bottom:18px}
+.sg>span{display:block;font:600 13.5px var(--body);margin-bottom:8px}
+.cl li{position:relative;padding-left:16px;color:var(--soft);font-size:14.5px;margin-bottom:9px}
+.cl li::before{content:"";position:absolute;left:2px;top:.62em;width:5px;height:5px;background:var(--acc);border-radius:1px}
+.col{display:grid;gap:28px;align-content:start;min-width:0}
+.box{align-self:start}
+.quote{background:var(--acc);color:#0a0a0b;border-radius:10px;padding:30px;transform:rotate(1.4deg);align-self:start;box-shadow:0 20px 50px rgba(255,77,23,.18)}
+.quote q{display:block;font:400 clamp(24px,3vw,34px)/1.12 var(--disp);text-transform:uppercase;quotes:"\201C" "\201D"}
+.quote span{display:block;margin-top:22px;font:700 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;text-align:right}
+
+/* research */
+.rc{display:grid;gap:16px;margin-top:36px}
+.rc .pc h3{font-size:clamp(24px,2.6vw,32px);line-height:1.08}
+
+/* contact */
+.cgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.cr{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 22px;background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-bottom:12px;min-width:0}
+.cr>div{min-width:0}
+.cr small{display:block;font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.cr a,.cr .v{font:500 17px var(--body);text-decoration:none;overflow-wrap:anywhere;display:block;margin-top:3px}
+.cr a:hover{color:var(--acc)}
+.cp{font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--acc);background:none;border:0;cursor:pointer;padding:6px;flex:none}
+footer{border-top:1px solid var(--line);padding-block:28px;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px));font:500 12px var(--mono);letter-spacing:.08em;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+footer a{text-decoration:none}footer a:hover{color:var(--acc)}
+
+@media(max-width:860px){
+.nav{left:12px;right:12px;transform:none;justify-content:space-between;flex-wrap:wrap;border-radius:24px;max-width:none}
+#menu{display:block}
+.links{order:3;width:100%;display:none;flex-direction:column;align-items:stretch;padding:8px 4px 6px}
+.nav.open .links{display:flex}
+.links a{padding:12px 14px;border-radius:10px}
+.links a.cvb{margin:6px 0 0;text-align:center}
+.me{position:relative;display:block;width:min(78%,340px);margin:36px auto 0}
+.whead,.jgrid,.cgrid,.grid2{grid-template-columns:minmax(0,1fr)}
+.whead{align-items:start}
+.pc{padding:22px}
+.quote{transform:rotate(1deg)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="logo" href="#home" aria-label="Home"><span id="ini">AS</span></a>
+  <nav class="links" aria-label="Main">
+    <a href="#home">Home</a><a href="#work">Work</a><a href="#journey">Journey</a><a href="#about">About</a><a href="#research">Research</a><a href="#contact">Contact</a>
+    <a class="cvb" id="cvnav" target="_blank" rel="noopener" hidden>Resume</a>
+  </nav>
+  <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+</header>
+
+<main>
+<section id="home"><div class="wrap hero">
+  <div class="big" aria-hidden="true">Portfolio</div>
+  <p class="hello">Hello, I'm</p>
+  <h1 class="name"><span id="n1"></span><span id="n2"></span></h1>
+  <div class="role" id="typed" aria-live="off"></div>
+  <p class="intro" id="headline"></p>
+  <div class="btns"><a class="btn o" href="#work">View work &darr;</a><a class="btn" href="#contact">Contact me &nearr;</a><a class="btn" id="cvhero" target="_blank" rel="noopener" hidden>Download CV</a></div>
+  <p class="based" id="loc"></p>
+  <img class="me" id="photo" alt="" hidden>
+  <div class="stats" id="stats"></div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <div id="wlist">
+    <div class="whead">
+      <div><p class="k">Selected work</p><h2 class="h">Work that<em>ships.</em></h2></div>
+      <p class="mute">Systems, apps and maps built for real field use. Open any card to see the full details and screenshots.</p>
+    </div>
+    <div class="filters" id="filter" role="group" aria-label="Project category"></div>
+    <div class="grid2" id="projects"></div>
+  </div>
+  <div id="detail" class="dt" hidden></div>
+</div></section>
+
+<section id="journey"><div class="wrap jgrid">
+  <div><p class="k">Track record</p><h2 class="h">Built fast.<em>Shipped real.</em></h2><div id="bigstat"></div></div>
+  <div id="timeline"></div>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <p class="k">About me</p><h2 class="h">Not just data.<em>Data that works.</em></h2>
+  <div class="acols" id="abouttext"></div>
+  <div class="facts" id="facts"></div>
+  <div class="boxes">
+    <div class="box"><p class="k">What I do</p><div id="svc"></div></div>
+    <div class="box"><p class="k">Skills</p><div id="skills"></div></div>
+    <div class="col">
+      <div class="box" id="certbox"><p class="k">Certifications</p><ul class="cl" id="certs"></ul></div>
+      <div class="quote" id="quotebox"><q id="quote"></q><span id="qby"></span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="research"><div class="wrap">
+  <p class="k">Publications</p><h2 class="h">Research<em>papers.</em></h2>
+  <div class="rc" id="res"></div>
+</div></section>
+
+<section id="contact"><div class="wrap cgrid">
+  <div><p class="k">Contact</p><h2 class="h">Let's work<em>together.</em></h2></div>
+  <div id="contacts"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>&copy; <span id="yr"></span> <span data-name></span></span><a href="#home">Back to top &uarr;</a></div></footer>
+<div id="lb" hidden><img alt=""></div>
+<noscript><p style="padding:20px;color:#f4f4f1">Please enable JavaScript to view this portfolio.</p></noscript>
+
+<script>
+// Paste your Google Sheet link between the quotes (the sheet must be shared as "Anyone with the link: Viewer").
+const SHEET_URL = "https://docs.google.com/spreadsheets/d/1Pbe8dOi5Bl-hJjcP9oCKWGv7SAqUplzgAjkrQVuxSu0/edit?usp=sharing";
+
+// Backup copy of the content, shown only if the sheet cannot be loaded.
+const DEFAULT = [["profile", "name", "", "", "Aman Srivastava", "", "", "", ""], ["profile", "role", "", "", "MIS & IT Officer", "", "", "", ""], ["profile", "location", "", "", "New Delhi, India", "", "", "", ""], ["profile", "hometown", "", "", "Mirzapur, Uttar Pradesh", "", "", "", ""], ["profile", "headline", "", "", "MIS and IT professional in the development and NGO sector", "", "", "", ""], ["profile", "email", "", "", "srivastaaman870@gmail.com", "", "", "", ""], ["profile", "phone", "", "", "+91 85430 37453", "", "", "", ""], ["profile", "linkedin", "", "", "https://linkedin.com/in/aman-kumar-srivastava-1112bb275", "", "", "", ""], ["profile", "address", "", "", "Mirzapur, Uttar Pradesh 231302", "", "", "", ""], ["profile", "languages", "", "", "Hindi, English", "", "", "", ""], ["profile", "photo", "", "", "profile.png", "", "", "", ""], ["profile", "cv", "", "", "", "", "", "", ""], ["typed", "MIS & IT Officer", "", "", "", "", "", "", ""], ["typed", "Data Analyst", "", "", "", "", "", "", ""], ["typed", "GIS Mapper", "", "", "", "", "", "", ""], ["typed", "Python & Dashboard Builder", "", "", "", "", "", "", ""], ["about", "", "", "", "I am an MIS and IT professional with over two years of experience in the development and NGO sector. I have progressed from Finance and Administration work in Chandauli to Finance, Administration and GIS-IT, and now work as an MIS & IT Officer at NLR India Foundation.", "", "", "", ""], ["about", "", "", "", "My work focuses on field data systems, data quality, reporting, dashboards, and digital data collection. I clean and validate data, coordinate with teams to resolve errors, and build tools that support accurate reporting and field operations. I have supported data management and monitoring for the PEP++ study and TIFA project, developed the TIFA MIS Data Entry System, and created an Android app with a 75-metre radius feature for field teams. I also work with Google Sheets, Looker Studio, Google Apps Script, KoboToolbox, Google Forms, and Microsoft Forms.", "", "", "", ""], ["stat", "2+", "", "", "Years of experience", "", "", "", ""], ["stat", "2", "", "", "Research papers", "", "", "", ""], ["stat", "4", "", "", "Certifications", "", "", "", ""], ["service", "MIS and database management", "", "", "Project data systems that keep field information complete, consistent and timely.", "", "", "", ""], ["service", "Data quality and Python automation", "", "", "Cleaning, validation and reconciliation of large datasets with pandas and openpyxl.", "", "", "", ""], ["service", "Dashboards and reporting", "", "", "Reports and visualizations in Excel, Power BI, Google Sheets and Looker Studio.", "", "", "", ""], ["service", "Digital data collection", "", "", "KoboToolbox and REDCap forms, data extraction, REDCap API and monitoring.", "", "", "", ""], ["service", "GIS and mapping", "", "", "Block-level maps and hotspot visualizations using QGIS and field coordinates.", "", "", "", ""], ["service", "IT and field support", "", "", "Troubleshooting apps, data workflows and connectivity on Linux and Windows.", "", "", "", ""], ["experience", "MIS & IT Officer", "NLR India Foundation, New Delhi", "Nov 2026 – Present", "| Supported data management and monitoring for the PEP++ study.\n| Supported data management and monitoring for the TIFA project.\n| Developed the TIFA MIS Data Entry System to support project data entry and management.\n| Developed an Android app with a 75-metre radius circle feature for field teams.\n| Collected and consolidated data using Google Forms, Microsoft Forms, and KoboToolbox.\n| Cleaned and validated datasets, identifying missing, duplicate, inconsistent, or incorrectly formatted records.\n| Coordinated with project teams to verify information and correct data issues.\n| Maintained data quality through completeness checks, validation rules, and consistent data formats.\n| Managed project trackers and datasets in Google Sheets.\n| Developed and maintained dashboards in Looker Studio for project monitoring and reporting.\n| Used Google Apps Script to automate tasks and improve data management workflows.\n| Supported teams with digital data collection tools, reporting processes, and troubleshooting.", "", "", "", ""], ["experience", "Finance, Admin & GIS-IT Officer", "NLR India Foundation, Chandauli", "March 2025 – Nov 2026", "| Collected, cleaned, and organized GIS data.\n| Updated maps, layers, and spatial datasets using QGIS or ArcGIS.\n| Linked field data with project locations and mapped information.\n| Prepared thematic maps, location plans, or GIS reports for project teams.\n| Provided basic support for computers, printers, software, and office networks.\n| Managed user accounts, digital files, backups, and records.\n| Combined finance, administrative, and project information to support reporting.", "", "", "", ""], ["experience", "Finance & Admin Officer", "NLR India Foundation, Chandauli", "May 2024 – March 2025", "| Maintained day-to-day financial records and transaction documentation.\n| Prepared or checked bills, invoices, vouchers, and payment documents.\n| Updated cashbooks, ledgers, and expense records; supported bank reconciliations.\n| Prepared budgets and expenditure reports, and tracked spending against budgets.\n| Managed staff travel, procurement, attendance, or reimbursement paperwork.\n| Coordinated office supplies, assets, vendor records, and administrative files.\n| Organized supporting documents for audits.\n| Prepared regular finance and administrative summaries for management.", "", "", "", ""], ["education", "Master of Computer Applications (MCA)", "Galgotias University", "2024", "", "", "", "", ""], ["education", "Bachelor of Computer Applications (BCA)", "Veer Bahadur Singh Purvanchal University", "2021", "", "", "", "", ""], ["certification", "Palo Alto Networks Cybersecurity Virtual Internship", "", "", "", "", "", "", ""], ["certification", "Cisco Cybersecurity Essentials", "", "", "", "", "", "", ""], ["certification", "IBM Cybersecurity Fundamentals", "", "", "", "", "", "", ""], ["certification", "Juniper Networks JNCIA-Junos", "", "", "", "", "", "", ""], ["skill", "Office and reporting", "", "", "Advanced Excel, Microsoft Word, Microsoft PowerPoint, Google Sheets, Power BI, Looker Studio, MIS Reporting, Dashboard Development", "", "", "", ""], ["skill", "Data collection", "", "", "KoboToolbox, REDCap, Google Forms, Microsoft Forms, Digital Form Design, Data Validation, Field Data Collection", "", "", "", ""], ["skill", "Database and programming", "", "", "SQL, MySQL Fundamentals, Python, pandas, openpyxl, Google Apps Script, Bash, REST APIs, REDCap API, Data Cleaning, Data Quality Checks", "", "", "", ""], ["skill", "GIS", "", "", "QGIS, GPX Viewer, Coordinate Data Management, Spatial Analysis, Map Preparation, Field Location Support", "", "", "", ""], ["skill", "Systems", "", "", "Linux, Ubuntu, Windows, Command-Line Interface (CLI), TCP/IP, DNS, SSH, Git, IT Troubleshooting, Android App Development", "", "", "", ""], ["skill", "Security", "", "", "Kali Linux, Parrot OS, Nmap, Wireshark, Burp Suite, Metasploit, Responsible Security Testing", "", "", "", ""], ["research", "Efficient Mechanism for Human Stress Detection using Machine Learning", "", "IJERCSE · Vol. 10, Issue 9, pp. 23-26 · September 2023", "Co-authored with Ashish Pandey and Adarsh Tripathi. Stress detection from physiological and demographic features, including SVM classification. Online ISSN 2394-2320.", "", "", "", ""], ["research", "Literature Survey on Keylogger", "", "Cybersecurity and privacy", "Review of software, hardware and wireless keyloggers, their risks, detection, prevention and ethical use.", "", "", "", ""], ["project", "GIS Portfolio", "GIS", "QGIS · Mapping", "Maps and spatial work: buffer analysis, block-level hotspot maps and follow-up mapping.", "", "", "", "Spatial work on contact tracing and field planning: buffer analysis around index cases, hotspot maps and follow-up mapping."], ["project", "Geo Positioning Data: 75 m Circle App", "GIS, Apps", "Android", "Android app that helps field teams assess and map index cases within a 75 metre circle during campaign activities.", "", "", "", "Field staff use it on their phones to check which households fall inside the circle around an index case, so contact tracing and screening can be planned on the ground.|Built by me as part of the PEP++ study field work."], ["project", "TIFA MIS Data Entry System", "Data & MIS, Apps", "Google Sheets · Apps Script · Netlify", "Mobile-friendly data entry system for TB screening camps, with role-based access and follow-up updates.", "", "", "", "Mobile-friendly MIS for entering and following up TB screening camp data, built on Google Sheets, Apps Script and a Netlify web app.|Role-based access: data entry users, project manager and supervisor each see only what they need. Teams see only their own records.|Camp IDs are generated from district, block and location (for example JD-NR-GN-00001), so any camp can be found quickly.|Follow-up fields can be filled days later; later changes go through admin approval. An audit log records every action.|Includes offline save for weak-network camps, dashboards with charts, export to slides and a dark mode."], ["project", "PEP++ Study", "Data & MIS", "Research project", "Data management and monitoring for a multi-country research project: follow-up tracking, consolidation, quality checks and summaries.", "", "", "", "Data management and monitoring support for a multi-country research project.|Work included field follow-up tracking, consolidating study data, data quality checks, reconciling records and preparing monitoring summaries."], ["project", "Field Follow-up MIS", "Data & MIS", "Google Sheets", "Daily follow-up system with barcode tracking, last-dose capture and automated status classification.", "", "", "", "A daily Google Sheets system used by field staff.|Features: barcode tracking, last-dose date capture, automated status checks and follow-up classification."], ["project", "Programme Dashboards", "Data & MIS", "Dashboards", "DS/PC monitoring dashboards and periodic programme summaries.", "", "", "", "Dashboards and periodic summaries used for programme review.|Built with Excel, Power BI, Google Sheets and Looker Studio."], ["project", "Data Processing and Validation", "Data & MIS", "Python", "Utilities that find missing values, duplicates, invalid formats and inconsistent records.", "", "", "", "Python utilities using pandas and openpyxl to clean, validate, transform and automate large datasets.|Checks cover missing values, duplicates, invalid formats and inconsistent records."], ["project", "Linux and Cybersecurity Practice", "Tech & Security", "Lab practice", "Hands-on labs on Kali Linux and Parrot OS with Nmap, Wireshark, Burp Suite and Metasploit.", "", "", "", "Hands-on lab practice on Kali Linux and Parrot OS.|Topics: system troubleshooting, network and service discovery, packet analysis and web application security testing with Nmap, Wireshark, Burp Suite and Metasploit."], ["gis", "Buffer analysis", "", "QGIS", "75 metre circles around index case locations to see what falls nearby.", "", "", "", ""], ["gis", "Block-level hotspot maps", "", "QGIS", "Hotspot visualizations from field coordinates that support programme monitoring.", "", "", "", ""], ["gis", "Field planning maps", "", "Coordinates · GPX", "Spatial outputs that help field teams plan their work.", "", "", "", ""]];
+
+const $=(s,r=document)=>[...r.querySelectorAll(s)], el=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const list=(s,sep=',')=>String(s||'').split(sep).map(x=>x.trim()).filter(Boolean);
+const http=s=>/^https?:\/\//i.test(s||'');
+const web=s=>http(s)||/^[\w .\/-]+$/.test(s||'');
+const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const imgs=r=>list(r.gallery,/[,|]/).filter(web);
+const bullets=r=>list(r.details,'|').filter(x=>x!==r.text);
+const KEYS=['section','title','subtitle','tag','text','image','link','gallery','details'];
+
+function parseCSV(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){r.push(f);f=''}else if(c==='\n'){r.push(f);rows.push(r);r=[];f=''}else if(c!=='\r')f+=c}if(f||r.length){r.push(f);rows.push(r)}return rows}
+function toRows(t){const [h,...b]=parseCSV(t),k=h.map(x=>x.trim().toLowerCase());if(!KEYS.slice(0,5).every(n=>k.includes(n)))throw Error('The Data tab is missing required columns');return b.map(r=>Object.fromEntries(k.map((n,i)=>[n,(r[i]||'').trim()]))).filter(o=>o.section)}
+
+let rowsNow=[],roles=[],typeTimer=0;
+
+function projectCard(r,i){
+  const cover=r.image&&web(r.image)?r.image:imgs(r)[0];
+  const img=cover?`<img class="shot" src="${esc(cover)}" alt="" loading="lazy" onerror="this.remove()">`:'';
+  const bl=bullets(r).slice(0,3),chips=list(r.tag,/[·,|]/);
+  const live=http(r.link)?`<a class="bx o" href="${esc(r.link)}" target="_blank" rel="noopener">Live &nearr;</a>`:'';
+  return `<article class="pc" data-cats="${esc(list(r.subtitle).join('|'))}">
+    <div class="top"><span class="num">${String(i+1).padStart(2,'0')}</span><span class="cat">${esc(list(r.subtitle).join(' · '))}</span></div>
+    ${img}<h3><a href="#p-${slug(r.title)}">${esc(r.title)}</a></h3>
+    <p>${esc(r.text)}</p>
+    ${bl.length?`<ul class="bl">${bl.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+    <div class="foot"><div class="chips">${chips.map(c=>`<span class="chip">${esc(c)}</span>`).join('')}</div><div class="acts"><span class="bx">Case study</span>${live}</div></div>
+  </article>`}
+
+function gone(i){const w=i.closest('.shots');i.remove();if(w&&!w.querySelector('img'))w.remove()}
+function showDetail(r){
+  const c=r.image&&web(r.image)?[r.image]:[],all=[...new Set([...c,...imgs(r)])],chips=list(r.tag,/[·,|]/);
+  const live=http(r.link)?`<a class="btn o" href="${esc(r.link)}" target="_blank" rel="noopener">Open project &nearr;</a>`:'';
+  el('detail').innerHTML=`<a class="btn" href="#work">&larr; All projects</a>
+  <p class="k" style="margin-top:36px">${esc(list(r.subtitle).join(' · '))}</p>
+  <h2 class="tt">${esc(r.title)}</h2>
+  <p class="lead">${esc(r.text)}</p>
+  <div class="body">${bullets(r).map(x=>`<p>${esc(x)}</p>`).join('')}</div>
+  ${chips.length?`<div class="chips" style="margin-top:22px">${chips.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>`:''}
+  ${live?`<div class="btns">${live}</div>`:''}
+  ${all.length?`<div class="shots"><h4>Screenshots</h4><div class="gal">${all.map(s=>`<img src="${esc(s)}" alt="${esc(r.title)} screenshot" loading="lazy" onerror="gone(this)">`).join('')}</div></div>`:''}`}
+
+function route(){
+  const h=decodeURIComponent(location.hash);
+  const pr=h.startsWith('#p-')?rowsNow.find(r=>r.section.toLowerCase()==='project'&&'#p-'+slug(r.title)===h):null;
+  el('wlist').hidden=!!pr;el('detail').hidden=!pr;
+  if(pr){showDetail(pr);el('work').scrollIntoView()}else if(h==='#work')el('work').scrollIntoView();
+}
+
+function startTyping(){
+  clearTimeout(typeTimer);const t=el('typed');
+  if(!roles.length){t.textContent='';return}
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||roles.length===1){t.textContent=roles[0];return}
+  let i=0,n=0,d=1;
+  (function tick(){const s=roles[i%roles.length];n+=d;t.textContent=s.slice(0,n);let w=d<0?35:75;
+    if(d>0&&n>=s.length){d=-1;w=1600}else if(d<0&&n<=0){d=1;i++;w=250}
+    typeTimer=setTimeout(tick,w)})();
+}
+
+function render(rows){
+  rowsNow=rows;
+  const by=s=>rows.filter(r=>r.section.toLowerCase()===s);
+  const p=Object.fromEntries(by('profile').map(r=>[r.title.toLowerCase(),r.text]));
+  const name=p.name||'',parts=name.split(/\s+/).filter(Boolean);
+  document.title=name?name+' | Portfolio':'Portfolio';
+  $('[data-name]').forEach(e=>e.textContent=name);
+  el('ini').textContent=parts.length?(parts[0][0]+(parts.length>1?parts[parts.length-1][0]:'')).toUpperCase():'';
+  el('n1').textContent=parts.length?parts[0]+(parts.length>1?'':'.'):'';
+  el('n2').textContent=parts.length>1?parts.slice(1).join(' ')+'.':'';
+  const ph=el('photo');
+  if(p.photo&&web(p.photo)){ph.hidden=false;ph.onerror=()=>{ph.hidden=true};ph.alt=name;ph.src=p.photo}else ph.hidden=true;
+  el('headline').textContent=p.headline||'';
+  el('loc').textContent=p.location?'Based in '+p.location:'';
+  el('loc').hidden=!p.location;
+  const cv=http(p.cv)?p.cv:'';
+  ['cvhero','cvnav'].forEach(i=>{el(i).hidden=!cv;if(cv)el(i).href=cv});
+  const st=by('stat');
+  el('stats').innerHTML=st.map(r=>`<div><b>${esc(r.title)}</b><span>${esc(r.text)}</span></div>`).join('');
+  roles=by('typed').map(r=>r.title).filter(Boolean);if(!roles.length&&p.role)roles=[p.role];startTyping();
+
+  // work
+  const pr=by('project'),cats=[...new Set(pr.flatMap(r=>list(r.subtitle)))];
+  el('work').hidden=!pr.length;$('.links a[href="#work"]')[0].hidden=!pr.length;
+  el('filter').innerHTML=cats.length?['All',...cats].map((c,i)=>`<button class="fb" aria-pressed="${!i}">${esc(c)}</button>`).join(''):'';
+  el('projects').innerHTML=pr.map(projectCard).join('');
+  $('.fb').forEach((b,i)=>b.onclick=()=>{$('.fb').forEach(o=>o.setAttribute('aria-pressed',o===b));
+    $('#projects .pc').forEach(c=>c.hidden=i>0&&!c.dataset.cats.split('|').includes(cats[i-1]))});
+
+  // journey
+  const ex=by('experience'),ed=by('education');
+  const row=(r,open)=>{const b=list(r.text,'|'),head=`<div><h4>${esc(r.title)}</h4><p>${esc(r.subtitle)}</p></div><span class="yr">${esc(r.tag)}</span>`;
+    return b.length?`<details class="jr"${open?' open':''}><summary>${head}<i class="pm">+</i></summary><ul class="bl">${b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:`<div class="jr"><div class="sum">${head}</div></div>`};
+  el('timeline').innerHTML=(ex.length?`<p class="sub">Experience</p><div class="jl">${ex.map((r,i)=>row(r,i===0)).join('')}</div>`:'')+(ed.length?`<p class="sub">Education</p><div class="jl">${ed.map(r=>row(r,false)).join('')}</div>`:'');
+  el('bigstat').innerHTML=st.length?`<div class="bigstat">${esc(st[0].title)}</div><p>${esc(st[0].text)}</p>`:'';
+  el('journey').hidden=!(ex.length||ed.length);$('.links a[href="#journey"]')[0].hidden=el('journey').hidden;
+
+  // about
+  el('abouttext').innerHTML=by('about').map(r=>`<p>${esc(r.text)}</p>`).join('');
+  el('facts').innerHTML=[['Role',p.role],['From',p.hometown],['Languages',p.languages],['Email',p.email]].filter(x=>x[1]).map(([a,b])=>`<div>${a}<b>${esc(b)}</b></div>`).join('');
+  el('svc').innerHTML=by('service').map(r=>`<div class="it"><h5>${esc(r.title)}</h5><p>${esc(r.text)}</p></div>`).join('');
+  el('skills').innerHTML=by('skill').map(r=>`<div class="sg"><span>${esc(r.title)}</span><div class="chips">${list(r.text).map(s=>`<span class="chip">${esc(s)}</span>`).join('')}</div></div>`).join('');
+  const ce=by('certification');el('certbox').hidden=!ce.length;el('certs').innerHTML=ce.map(r=>`<li>${esc(r.title)}</li>`).join('');
+  const q=p.quote||p.headline||'';el('quotebox').hidden=!q;el('quote').textContent=q;el('qby').textContent=name?'— '+name:'';
+
+  // research
+  const rs=by('research');el('research').hidden=!rs.length;$('.links a[href="#research"]')[0].hidden=!rs.length;
+  el('res').innerHTML=rs.map((r,i)=>`<article class="pc"><div class="top"><span class="num">${String(i+1).padStart(2,'0')}</span><span class="cat">${esc(r.tag)}</span></div><h3>${esc(r.title)}</h3><p>${esc(r.text)}</p>${http(r.link)?`<div class="foot"><span></span><a class="bx" href="${esc(r.link)}" target="_blank" rel="noopener">Read paper &nearr;</a></div>`:''}</article>`).join('');
+
+  // contact
+  const line=(label,val,href,copy)=>val?`<div class="cr"><div><small>${label}${copy?' (click to copy)':''}</small>${href?`<a href="${esc(href)}"${http(href)?' target="_blank" rel="noopener"':''}>${esc(val)}</a>`:`<span class="v">${esc(val)}</span>`}</div>${copy?`<button class="cp" data-copy="${esc(val)}">Copy</button>`:''}</div>`:'';
+  el('contacts').innerHTML=line('Email',p.email,p.email&&'mailto:'+p.email,1)+line('Phone',p.phone,p.phone&&'tel:'+p.phone.replace(/\s/g,''),1)+line('LinkedIn',http(p.linkedin)?p.linkedin:'',p.linkedin)+line('Address',p.address);
+  $('[data-copy]').forEach(b=>b.onclick=()=>{
+    const done=m=>{b.textContent=m;setTimeout(()=>b.textContent='Copy',1800)};
+    const fallback=()=>{const v=b.closest('.cr').querySelector('a,.v'),s=getSelection(),g=document.createRange();g.selectNodeContents(v);s.removeAllRanges();s.addRange(g);done('Press Ctrl+C')};
+    (navigator.clipboard?navigator.clipboard.writeText(b.dataset.copy).then(()=>done('Copied')).catch(fallback):Promise.resolve(fallback()))});
+}
+
+// load: cached copy first, then the live sheet; the built-in backup only if the sheet fails
+const def=DEFAULT.map(r=>Object.fromEntries(KEYS.map((k,i)=>[k,r[i]||''])));
+const sid=(SHEET_URL.match(/\/d\/([\w-]+)/)||[])[1];
+el('yr').textContent=new Date().getFullYear();
+let cached=null;try{cached=sid&&JSON.parse(localStorage.getItem('pf:'+sid))}catch(e){}
+if(cached){render(cached);route()}else if(!sid){render(def);route()}
+if(sid){
+  const timeout=new Promise((_,rej)=>setTimeout(()=>rej(Error('Timed out')),9000));
+  Promise.race([fetch(`https://docs.google.com/spreadsheets/d/${sid}/gviz/tq?tqx=out:csv&headers=1&sheet=Data&t=${Date.now()}`).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.text()}),timeout])
+   .then(t=>{const d=toRows(t);render(d);route();try{localStorage.setItem('pf:'+sid,JSON.stringify(d))}catch(e){}})
+   .catch(e=>{console.warn('Could not load the sheet:',e.message);if(!cached){render(def);route()}});
+}
+
+// interactions
+document.addEventListener('click',e=>{
+  const nav=el('nav'),a=e.target.closest('a');
+  if(e.target===el('menu'))nav.classList.toggle('open');else if(a&&nav.contains(a))nav.classList.remove('open');
+  el('menu').setAttribute('aria-expanded',nav.classList.contains('open'));
+  if(e.target.closest('.gal img')){el('lb').firstElementChild.src=e.target.src;el('lb').hidden=false}else if(e.target.closest('#lb'))el('lb').hidden=true;
+});
+addEventListener('keydown',e=>{if(e.key==='Escape')el('lb').hidden=true});
+addEventListener('hashchange',route);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$('.links a.l,.links a').forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+$('main section').forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
