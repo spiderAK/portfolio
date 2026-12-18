@@ -224,7 +224,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--acc)}
 <div class="glow" id="glow" aria-hidden="true"></div><div id="prog" aria-hidden="true"></div>
 <!--PRE-->
 <header class="nav" id="nav">
-  <a class="logo" href="#home" aria-label="Home"><span id="ini">AS</span><img id="lgimg" alt="" hidden="" src="Portrait%20Profile.png"></a>
+  <a class="logo" href="#home" aria-label="Home"><span id="ini">AS</span><img id="lgimg" alt="" hidden="" src="Portrait%20Profile.webp"></a>
   <nav class="links" aria-label="Main">
     <a href="#home" class="on">Home</a><a href="#work">Work</a><a href="#journey">Journey</a><a href="#about">About</a><a href="#research">Research</a><a href="#contact">Contact</a>
     <a class="cvb" id="cvnav" target="_blank" rel="noopener" hidden="">Resume</a>
@@ -243,7 +243,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--acc)}
       <div class="btns"><a class="btn o" href="#work">View work ↓</a><a class="btn" href="#contact">Contact me ↗</a><a class="btn" id="cvhero" target="_blank" rel="noopener" hidden="">Download CV</a></div>
       <p class="based" id="loc">Based in New Delhi, India</p>
     </div>
-    <div class="phwrap"><img class="me" id="photo" alt="Aman Srivastava" src="Portrait%20Profile.png" hidden=""></div>
+    <div class="phwrap"><img class="me" id="photo" alt="Aman Srivastava" src="Portrait%20Profile.webp" hidden=""></div>
   </div>
   <div class="stats" id="stats"><div><b>2.6</b><span>Years of experience</span></div><div><b>2</b><span>Research papers</span></div><div><b>11</b><span>Certifications</span></div></div>
 </div></section>
@@ -329,7 +329,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--acc)}
 <section id="about"><div class="wrap">
   <p class="k">About me</p><h2 class="h">Not just data.<em>Data that works.</em></h2>
   <div class="acols" id="abouttext"><p>I am an MIS and IT professional with over two years of experience in the development and NGO sector. I have progressed from Finance and Administration work in Chandauli to Finance, Administration and GIS-IT, and now work as an MIS &amp; IT Officer at NLR India Foundation.</p><p>My work focuses on field data systems, data quality, reporting, dashboards, and digital data collection. I clean and validate data, coordinate with teams to resolve errors, and build tools that support accurate reporting and field operations. I have supported data management and monitoring for the PEP++ study and TIFA project, developed the TIFA MIS Data Entry System, and created an Android app with a 75-metre radius feature for field teams. I also work with Google Sheets, Looker Studio, Google Apps Script, KoboToolbox, Google Forms, and Microsoft Forms.</p></div>
-  <div class="facts" id="facts"><div>Role<b>MIS &amp; IT Expert</b></div><div>From<b>Delhi NCR</b></div><div>Languages<b>Hindi, English</b></div><div>Email<b>srivastaaman870@gmail.com</b></div></div>
+  <div class="facts" id="facts"><div>Role<b>MIS &amp; IT Expert</b></div><div>Current location<b>Delhi NCR</b></div><div>Languages<b>Hindi, English</b></div><div>Email<b>srivastaaman870@gmail.com</b></div></div>
   <div class="boxes">
     <div class="box"><p class="k">What I do</p><div id="svc"><div class="it"><h5>MIS and database management</h5><p>Project data systems that keep field information complete, consistent and timely.</p></div><div class="it"><h5>Data quality and Python automation</h5><p>Cleaning, validation and reconciliation of large datasets with pandas and openpyxl.</p></div><div class="it"><h5>Dashboards and reporting</h5><p>Reports and visualizations in Excel, Power BI, Google Sheets and Looker Studio.</p></div><div class="it"><h5>Digital data collection</h5><p>KoboToolbox and REDCap forms, data extraction, REDCap API and monitoring.</p></div><div class="it"><h5>GIS and mapping</h5><p>Block-level maps and hotspot visualizations using QGIS and field coordinates.</p></div><div class="it"><h5>IT and field support</h5><p>Troubleshooting apps, data workflows and connectivity on Linux and Windows.</p></div></div></div>
     <div class="box"><p class="k">Skills</p><div id="skills"><div class="sg"><span>Data collection &amp; Validation</span><div class="chips"><span class="chip">KoboToolbox</span><span class="chip">REDCap</span><span class="chip">Google Forms</span><span class="chip">Microsoft Forms</span><span class="chip">Digital Form Design</span><span class="chip">Data Validation</span><span class="chip">Customised application development</span></div></div><div class="sg"><span>Dashboard and reporting</span><div class="chips"><span class="chip">Power BI</span><span class="chip">Looker Studio</span><span class="chip">Automation</span><span class="chip">Advance Excel &amp; Copilot</span></div></div><div class="sg"><span>Database and programming</span><div class="chips"><span class="chip">SQL</span><span class="chip">MySQL</span><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">openpyxl</span><span class="chip">Google Apps Script</span><span class="chip">Bash</span><span class="chip">REST APIs</span><span class="chip">REDCap API</span></div></div><div class="sg"><span>GIS</span><div class="chips"><span class="chip">QGIS</span><span class="chip">GPX Viewer</span><span class="chip">Spatial Analysis</span><span class="chip">Map Preparation</span><span class="chip">Hotspot maps</span><span class="chip">Buffer analysis</span></div></div><div class="sg"><span>Systems</span><div class="chips"><span class="chip">Linux</span><span class="chip">Ubuntu</span><span class="chip">Windows</span><span class="chip">Command-Line Interface (CLI)</span><span class="chip">TCP/IP</span><span class="chip">DNS</span><span class="chip">SSH</span><span class="chip">Git</span><span class="chip">IT Troubleshooting</span><span class="chip">Android App Development</span></div></div><div class="sg"><span>Security</span><div class="chips"><span class="chip">Parrot OS</span><span class="chip">Kali Linux</span><span class="chip">Nmap</span><span class="chip">Wireshark</span><span class="chip">Burp Suite</span><span class="chip">Metasploit</span><span class="chip">Responsible Security Testing</span></div></div></div></div>
@@ -457,7 +457,10 @@ function render(rows){
   el('n2').textContent=parts.length>1?parts.slice(1).join(' ')+'.':'';
   const ph=el('photo');
   const lg=el('lgimg'),ok=p.photo&&web(p.photo);
-  if(ok){ph.hidden=false;ph.onerror=()=>{ph.hidden=true};ph.alt=name;ph.src=u(p.photo);lg.onload=()=>{lg.hidden=false};lg.onerror=()=>{lg.hidden=true};lg.src=u(p.photo)}else{ph.hidden=true;lg.hidden=true}
+  if(ok){ph.hidden=false;ph.alt=name;lg.onload=()=>{lg.hidden=false};
+    const base=p.photo.replace(/\.[A-Za-z]+$/,''),alts=[p.photo,base+'.png',base+'.PNG',base+'.jpg',base+'.JPG',base+'.jpeg',base+'.webp'].filter((x,i,a)=>a.indexOf(x)===i);let k=0;
+    const tryNext=()=>{if(k>=alts.length){ph.hidden=true;lg.hidden=true;return}const s=u(alts[k++]);ph.src=s;lg.src=s};
+    ph.onerror=tryNext;lg.onerror=()=>{lg.hidden=true};tryNext()}else{ph.hidden=true;lg.hidden=true}
   el('headline').textContent=p.headline||'';
   el('loc').textContent=p.location?'Based in '+p.location:'';
   el('loc').hidden=!p.location;
@@ -489,7 +492,7 @@ function render(rows){
 
   // about
   el('abouttext').innerHTML=by('about').map(r=>`<p>${esc(r.text)}</p>`).join('');
-  el('facts').innerHTML=[['Role',p.role],['From',p.hometown],['Languages',p.languages],['Email',p.email]].filter(x=>x[1]).map(([a,b])=>`<div>${a}<b>${esc(b)}</b></div>`).join('');
+  el('facts').innerHTML=[['Role',p.role],['Current location',p.current_location||p.hometown],['Languages',p.languages],['Email',p.email]].filter(x=>x[1]).map(([a,b])=>`<div>${a}<b>${esc(b)}</b></div>`).join('');
   el('svc').innerHTML=by('service').map(r=>`<div class="it"><h5>${esc(r.title)}</h5><p>${esc(r.text)}</p></div>`).join('');
   el('skills').innerHTML=by('skill').map(r=>`<div class="sg"><span>${esc(r.title)}</span><div class="chips">${list(r.text).map(s=>`<span class="chip">${esc(s)}</span>`).join('')}</div></div>`).join('');
   const ce=by('certification');el('certbox').hidden=!ce.length;el('certs').innerHTML=ce.map(r=>`<li>${esc(r.title)}</li>`).join('');
