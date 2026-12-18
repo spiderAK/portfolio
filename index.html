@@ -3,9 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Portfolio</title>
-<meta name="description" content="Personal portfolio: projects, experience and contact details.">
+<title>Aman Srivastava | MIS &amp; IT Expert in New Delhi</title>
+<meta id="m-desc" name="description" content="MIS and IT professional in the development and NGO sector. Skills: KoboToolbox, REDCap, Google Forms, Microsoft Forms. Based in New Delhi, India.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Aman Srivastava">
 <meta name="theme-color" content="#0a0a0b">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Aman Srivastava">
+<meta property="og:locale" content="en_IN">
+<meta id="m-ogt" property="og:title" content="Aman Srivastava | MIS &amp; IT Expert in New Delhi">
+<meta id="m-ogd" property="og:description" content="MIS and IT professional in the development and NGO sector. Skills: KoboToolbox, REDCap, Google Forms, Microsoft Forms. Based in New Delhi, India.">
+<meta name="twitter:card" content="summary">
+<meta id="m-twt" name="twitter:title" content="Aman Srivastava | MIS &amp; IT Expert in New Delhi">
+<meta id="m-twd" name="twitter:description" content="MIS and IT professional in the development and NGO sector. Skills: KoboToolbox, REDCap, Google Forms, Microsoft Forms. Based in New Delhi, India.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23ff4d17'/%3E%3Ctext x='32' y='41' font-family='Arial,sans-serif' font-weight='700' font-size='26' text-anchor='middle' fill='white'%3EAS%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json" id="ld">{"@context":"https://schema.org","@type":"Person","name":"Aman Srivastava","jobTitle":"MIS & IT Expert","description":"MIS and IT professional in the development and NGO sector","address":{"@type":"PostalAddress","addressLocality":"New Delhi","addressCountry":"India"},"worksFor":{"@type":"Organization","name":"NLR India Foundation"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Galgotias University"},{"@type":"CollegeOrUniversity","name":"Veer Bahadur Singh Purvanchal University"}],"knowsAbout":["KoboToolbox","REDCap","Google Forms","Microsoft Forms","Digital Form Design","Data Validation","Customised application development","Power BI","Looker Studio","Automation","Advance Excel & Copilot","SQL","MySQL","Python","pandas","openpyxl","Google Apps Script","Bash","REST APIs","REDCap API"],"sameAs":["https://linkedin.com/in/aman-kumar-srivastava-1112bb275"]}</script>
+<script>(function(){var d=document.documentElement,f='';try{f=localStorage.getItem('pf-fx')||''}catch(e){}if(!f)f=matchMedia('(prefers-reduced-motion: reduce)').matches?'lite':'full';if(/[?&]prerender\b/.test(location.search))f='lite';d.setAttribute('data-fx',f)})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
@@ -33,7 +46,8 @@ section{padding-block:clamp(72px,10vw,120px);scroll-margin-top:20px}
 
 /* nav */
 .nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:6px;padding:6px;border:1px solid var(--line);border-radius:999px;background:rgba(17,17,19,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);max-width:calc(100% - 24px)}
-.logo{width:36px;height:36px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font:700 12px var(--mono);color:#fff;text-decoration:none;flex:none}
+.logo{position:relative;overflow:hidden;width:36px;height:36px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font:700 12px var(--mono);color:#fff;text-decoration:none;flex:none}
+.logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;color:transparent;font-size:0}
 .links{display:flex;align-items:center;gap:2px}
 .links a{padding:7px 14px;border-radius:999px;font-size:14px;color:var(--mute);text-decoration:none;white-space:nowrap}
 .links a:hover{color:var(--fg)}
@@ -44,9 +58,9 @@ section{padding-block:clamp(72px,10vw,120px);scroll-margin-top:20px}
 /* hero */
 #home{padding-top:clamp(110px,14vw,150px);padding-bottom:60px}
 .hero{position:relative}
-.big{font:400 clamp(56px,14.5vw,210px)/.9 var(--disp);color:var(--acc);text-transform:uppercase;letter-spacing:.005em;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
-.hello{font:500 14px var(--mono);margin-top:clamp(20px,3vw,40px);animation:rise .8s .15s cubic-bezier(.2,.8,.2,1) both}
-.name{font:400 clamp(60px,10.5vw,150px)/.88 var(--disp);text-transform:uppercase;margin-top:10px;position:relative;z-index:2;animation:rise .9s .25s cubic-bezier(.2,.8,.2,1) both}
+.big{translate:var(--px,0) var(--py,0);font:400 clamp(56px,14.5vw,210px)/.9 var(--disp);color:var(--acc);text-transform:uppercase;letter-spacing:.005em;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.hello{font:500 14px var(--mono);animation:rise .8s .15s cubic-bezier(.2,.8,.2,1) both}
+.name{font:400 clamp(56px,8.6vw,124px)/.88 var(--disp);text-transform:uppercase;margin-top:10px;position:relative;z-index:2;animation:rise .9s .25s cubic-bezier(.2,.8,.2,1) both}
 .name span{display:block}
 .role{font:400 clamp(22px,3.2vw,38px)/1.1 var(--disp);color:var(--acc);text-transform:uppercase;margin-top:18px;min-height:1.2em;letter-spacing:.01em}
 .role::after{content:"";display:inline-block;width:.08em;height:.9em;margin-left:5px;background:var(--acc);vertical-align:-.1em;animation:blink 1s steps(1) infinite}
@@ -56,7 +70,9 @@ section{padding-block:clamp(72px,10vw,120px);scroll-margin-top:20px}
 .btn.o{background:var(--acc);border-color:var(--acc);color:#fff}
 .btn:hover{border-color:var(--acc)}
 .based{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:22px}
-.me{position:absolute;right:0;bottom:0;width:min(38%,430px);aspect-ratio:4/5;object-fit:cover;object-position:top;z-index:1;
+.hgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:32px;align-items:end;margin-top:clamp(20px,3vw,40px)}
+.htxt,.phwrap{min-width:0}
+.me{display:block;width:100%;max-width:400px;margin-left:auto;aspect-ratio:4/5;object-fit:cover;object-position:top;color:transparent;font-size:0;
 -webkit-mask-image:radial-gradient(ellipse 65% 70% at 50% 42%,#000 50%,transparent 100%);mask-image:radial-gradient(ellipse 65% 70% at 50% 42%,#000 50%,transparent 100%)}
 .stats{display:flex;flex-wrap:wrap;gap:20px 56px;margin-top:56px;position:relative;z-index:2}
 .stats b{display:block;font:400 clamp(34px,4.4vw,52px)/1 var(--disp);color:var(--acc)}
@@ -169,37 +185,69 @@ footer a{text-decoration:none}footer a:hover{color:var(--acc)}
 .nav.open .links{display:flex}
 .links a{padding:12px 14px;border-radius:10px}
 .links a.cvb{margin:6px 0 0;text-align:center}
-.me{position:relative;display:block;width:min(78%,340px);margin:36px auto 0}
+.hgrid{grid-template-columns:minmax(0,1fr)}
+.me{max-width:320px;margin:8px auto 0}
 .whead,.jgrid,.cgrid,.grid2{grid-template-columns:minmax(0,1fr)}
 .whead{align-items:start}
 .pc{padding:22px}
 .quote{transform:rotate(1deg)}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* effects */
+.glow{position:fixed;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,rgba(255,77,23,.17),transparent 62%);opacity:0;transition:opacity .4s;will-change:transform}
+#prog{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--acc);transform:scaleX(0);transform-origin:left;z-index:50;pointer-events:none}
+.pc,.box,.cr{position:relative}
+.pc::before,.box::before,.cr::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(255,77,23,.13),transparent 60%);opacity:0;transition:opacity .25s}
+.pc:hover::before,.box:hover::before,.cr:hover::before{opacity:1}
+.btn{transition:transform .2s,border-color .2s,background .2s}
+[data-fx=full] .lt{display:inline-block;transition:transform .3s cubic-bezier(.2,.8,.2,1),color .3s}
+[data-fx=full] .lt:hover{transform:translateY(-14px) rotate(-4deg);color:#fff}
+[data-fx=full] .rv{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+[data-fx=full] .rv.in{opacity:1;transform:none}
+.marq{overflow:hidden;border-block:1px solid var(--line);padding:16px 0;background:rgba(17,17,19,.55)}
+.mt{display:flex;width:max-content;animation:marq 70s linear infinite}
+.mt:hover{animation-play-state:paused}
+.mi{display:flex;flex:none}
+.mi span{font:400 clamp(20px,2.8vw,32px)/1 var(--disp);text-transform:uppercase;color:var(--mute);white-space:nowrap}
+.mi span::after{content:"";display:inline-block;width:8px;height:8px;background:var(--acc);margin:0 34px;vertical-align:middle;border-radius:1px}
+@keyframes marq{to{transform:translateX(-50%)}}
+.fxb{font:500 12px var(--mono);letter-spacing:.08em;color:var(--mute);background:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+.fxb:hover{color:var(--fg);border-color:var(--acc)}.fxb b{color:var(--acc);font-weight:500}
+[data-fx=lite]{scroll-behavior:auto}
+[data-fx=lite] .big,[data-fx=lite] .hello,[data-fx=lite] .name{animation:none}
+[data-fx=lite] .role::after{animation:none}
+[data-fx=lite] .marq{display:none}
+@media(max-width:860px){.glow{display:none}}
 </style>
 </head>
 <body>
+<div class="glow" id="glow" aria-hidden="true"></div><div id="prog" aria-hidden="true"></div>
+<!--PRE-->
 <header class="nav" id="nav">
-  <a class="logo" href="#home" aria-label="Home"><span id="ini">AS</span></a>
+  <a class="logo" href="#home" aria-label="Home"><span id="ini">AS</span><img id="lgimg" alt="" hidden="" src="Portrait%20Profile.png"></a>
   <nav class="links" aria-label="Main">
-    <a href="#home">Home</a><a href="#work">Work</a><a href="#journey">Journey</a><a href="#about">About</a><a href="#research">Research</a><a href="#contact">Contact</a>
-    <a class="cvb" id="cvnav" target="_blank" rel="noopener" hidden>Resume</a>
+    <a href="#home" class="on">Home</a><a href="#work">Work</a><a href="#journey">Journey</a><a href="#about">About</a><a href="#research">Research</a><a href="#contact">Contact</a>
+    <a class="cvb" id="cvnav" target="_blank" rel="noopener" hidden="">Resume</a>
   </nav>
   <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
 </header>
-
 <main>
 <section id="home"><div class="wrap hero">
-  <div class="big" aria-hidden="true">Portfolio</div>
-  <p class="hello">Hello, I'm</p>
-  <h1 class="name"><span id="n1"></span><span id="n2"></span></h1>
-  <div class="role" id="typed" aria-live="off"></div>
-  <p class="intro" id="headline"></p>
-  <div class="btns"><a class="btn o" href="#work">View work &darr;</a><a class="btn" href="#contact">Contact me &nearr;</a><a class="btn" id="cvhero" target="_blank" rel="noopener" hidden>Download CV</a></div>
-  <p class="based" id="loc"></p>
-  <img class="me" id="photo" alt="" hidden>
-  <div class="stats" id="stats"></div>
+  <div class="big" id="big" aria-hidden="true">Portfolio</div>
+  <div class="hgrid">
+    <div class="htxt">
+      <p class="hello">Hello, I'm</p>
+      <h1 class="name"><span id="n1">Aman</span><span id="n2">Srivastava.</span></h1>
+      <div class="role" id="typed" aria-live="off">MIS &amp; IT Expert</div>
+      <p class="intro" id="headline">MIS and IT professional in the development and NGO sector</p>
+      <div class="btns"><a class="btn o" href="#work">View work ↓</a><a class="btn" href="#contact">Contact me ↗</a><a class="btn" id="cvhero" target="_blank" rel="noopener" hidden="">Download CV</a></div>
+      <p class="based" id="loc">Based in New Delhi, India</p>
+    </div>
+    <div class="phwrap"><img class="me" id="photo" alt="Aman Srivastava" src="Portrait%20Profile.png" hidden=""></div>
+  </div>
+  <div class="stats" id="stats"><div><b>2.6</b><span>Years of experience</span></div><div><b>2</b><span>Research papers</span></div><div><b>11</b><span>Certifications</span></div></div>
 </div></section>
+<div class="marq" id="marq" aria-hidden="true"><div class="mt" id="mt"><div class="mi"><span>KoboToolbox</span><span>REDCap</span><span>Google Forms</span><span>Microsoft Forms</span><span>Digital Form Design</span><span>Data Validation</span><span>Customised application development</span><span>Power BI</span><span>Looker Studio</span><span>Automation</span><span>Advance Excel &amp; Copilot</span><span>SQL</span><span>MySQL</span><span>Python</span><span>pandas</span><span>openpyxl</span><span>Google Apps Script</span><span>Bash</span><span>REST APIs</span><span>REDCap API</span><span>QGIS</span><span>GPX Viewer</span><span>Spatial Analysis</span><span>Map Preparation</span><span>Hotspot maps</span><span>Buffer analysis</span><span>Linux</span><span>Ubuntu</span><span>Windows</span><span>Command-Line Interface (CLI)</span></div><div class="mi"><span>KoboToolbox</span><span>REDCap</span><span>Google Forms</span><span>Microsoft Forms</span><span>Digital Form Design</span><span>Data Validation</span><span>Customised application development</span><span>Power BI</span><span>Looker Studio</span><span>Automation</span><span>Advance Excel &amp; Copilot</span><span>SQL</span><span>MySQL</span><span>Python</span><span>pandas</span><span>openpyxl</span><span>Google Apps Script</span><span>Bash</span><span>REST APIs</span><span>REDCap API</span><span>QGIS</span><span>GPX Viewer</span><span>Spatial Analysis</span><span>Map Preparation</span><span>Hotspot maps</span><span>Buffer analysis</span><span>Linux</span><span>Ubuntu</span><span>Windows</span><span>Command-Line Interface (CLI)</span></div></div></div>
 
 <section id="work"><div class="wrap">
   <div id="wlist">
@@ -207,52 +255,111 @@ footer a{text-decoration:none}footer a:hover{color:var(--acc)}
       <div><p class="k">Selected work</p><h2 class="h">Work that<em>ships.</em></h2></div>
       <p class="mute">Systems, apps and maps built for real field use. Open any card to see the full details and screenshots.</p>
     </div>
-    <div class="filters" id="filter" role="group" aria-label="Project category"></div>
-    <div class="grid2" id="projects"></div>
+    <div class="filters" id="filter" role="group" aria-label="Project category"><button class="fb" aria-pressed="true">All</button><button class="fb" aria-pressed="false">GIS</button><button class="fb" aria-pressed="false">Apps</button><button class="fb" aria-pressed="false">Data &amp; MIS</button><button class="fb" aria-pressed="false">Browser game</button><button class="fb" aria-pressed="false">Web App</button><button class="fb" aria-pressed="false">Website</button><button class="fb" aria-pressed="false">Tech &amp; Security</button></div>
+    <div class="grid2" id="projects"><article class="pc" data-cats="GIS">
+    <div class="top"><span class="num">01</span><span class="cat">GIS</span></div>
+    <h3><a href="#p-gis-mapping">GIS Mapping</a></h3>
+    <p>Maps and spatial work: buffer analysis, block-level hotspot maps and follow-up mapping.</p>
+    <ul class="bl"><li>Spatial work on contact tracing and field planning: buffer analysis around index cases, hotspot maps and follow-up mapping.</li></ul>
+    <div class="foot"><div class="chips"><span class="chip">QGIS</span><span class="chip">Mapping</span></div><div class="acts"><span class="bx">Case study</span></div></div>
+  </article><article class="pc" data-cats="GIS|Apps">
+    <div class="top"><span class="num">02</span><span class="cat">GIS · Apps</span></div>
+    <h3><a href="#p-geo-positioning-android-app-75-m-circle-app">Geo Positioning Android App: 75 m Circle App</a></h3>
+    <p>Android app that helps field teams assess and map index cases within a 75 metre circle during blanket campaign activities.</p>
+    <ul class="bl"><li>Field staff use it on their phones to check which households fall inside the circle around an index case, so contact tracing and screening can be planned on the ground.</li><li>Built by me as part of the PEP++ study field work.</li></ul>
+    <div class="foot"><div class="chips"><span class="chip">Android</span></div><div class="acts"><span class="bx">Case study</span></div></div>
+  </article><article class="pc" data-cats="Data &amp; MIS|Apps">
+    <div class="top"><span class="num">03</span><span class="cat">Data &amp; MIS · Apps</span></div>
+    <h3><a href="#p-tifa-mis-data-entry-system">TIFA MIS Data Entry System</a></h3>
+    <p>Mobile-friendly data entry system for TB screening camps, with role-based access and follow-up updates.</p>
+    <ul class="bl"><li>Mobile-friendly MIS for entering and following up TB screening camp data, built on Google Sheets, Apps Script and a Netlify web app.</li><li>Role-based access: data entry users, project manager and supervisor each see only what they need. Teams see only their own records.</li><li>Camp IDs are generated from district, block and location (for example JD-NR-GN-00001), so any camp can be found quickly.</li></ul>
+    <div class="foot"><div class="chips"><span class="chip">Google Sheets</span><span class="chip">Apps Script</span><span class="chip">Netlify</span></div><div class="acts"><span class="bx">Case study</span><a class="bx o" href="https://tifa-mis-haryana.netlify.app/" target="_blank" rel="noopener">Live ↗</a></div></div>
+  </article><article class="pc" data-cats="Apps|Browser game">
+    <div class="top"><span class="num">04</span><span class="cat">Apps · Browser game</span></div>
+    <h3><a href="#p-lantern-drift-game">Lantern drift game</a></h3>
+    <p>Browser arcade game with a public top-score board, no login, and scores checked by replaying each game on the server.</p>
+    <ul class="bl"><li>Lantern drift is a small arcade game that runs in the browser. You steer a lantern through the night, collect sparks to refill its oil, and flare the light to scare off bats. When the oil runs out, the game ends. Players type a name and their best score goes on a public top-10 board.</li><li>The problem: a score sent from a browser can be edited, so an open leaderboard is easy to fill with fake results.</li><li>My approach: the server gives each game a signed random seed. The browser sends the score together with a recording of every input. The server plays the recording again with the same rules and rejects the score if it does not match. Each ticket works once, a game cannot be sent faster than real time, and a name belongs to the first device that used it.</li></ul>
+    <div class="foot"><div class="chips"><span class="chip">JavaScript</span><span class="chip">Canvas</span><span class="chip">Netlify</span></div><div class="acts"><span class="bx">Case study</span><a class="bx o" href="https://raat-ka-diya.netlify.app" target="_blank" rel="noopener">Live ↗</a></div></div>
+  </article><article class="pc" data-cats="Web App|Website|Apps">
+    <div class="top"><span class="num">05</span><span class="cat">Web App · Website · Apps</span></div>
+    <h3><a href="#p-shubh-sandesh-animated-wish-cards">Shubh Sandesh: Animated Wish Cards</a></h3>
+    <p>A web app to create and share personalised animated greeting cards through a link, for birthdays, festivals and other occasions.</p>
+    <ul class="bl"><li>Shubh Sandesh lets anyone create a personalised greeting card and share it with a link, including directly on WhatsApp.</li><li>29 occasion options, each with its own colours, icon and animation, shown as a card that opens on tap with the sender's and receiver's names.</li><li>Available in Hinglish, Hindi and English, with an optional custom message and photo.</li></ul>
+    <div class="foot"><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Supabase</span><span class="chip">Netlify</span></div><div class="acts"><span class="bx">Case study</span><a class="bx o" href="https://shubhsandesh.netlify.app" target="_blank" rel="noopener">Live ↗</a></div></div>
+  </article><article class="pc" data-cats="Data &amp; MIS">
+    <div class="top"><span class="num">06</span><span class="cat">Data &amp; MIS</span></div>
+    <h3><a href="#p-pep-study">PEP++ Study</a></h3>
+    <p>Data management and monitoring for a multi-country research project: follow-up tracking, consolidation, quality checks and summaries.</p>
+    <ul class="bl"><li>Data management and monitoring support for a multi-country research project.</li><li>Work included field follow-up tracking, consolidating study data, data quality checks, reconciling records and preparing monitoring summaries.</li></ul>
+    <div class="foot"><div class="chips"><span class="chip">Research project</span></div><div class="acts"><span class="bx">Case study</span></div></div>
+  </article><article class="pc" data-cats="Data &amp; MIS">
+    <div class="top"><span class="num">07</span><span class="cat">Data &amp; MIS</span></div>
+    <h3><a href="#p-field-follow-up-mis">Field Follow-up MIS</a></h3>
+    <p>Daily follow-up system with barcode tracking, last-dose capture and automated status classification.</p>
+    <ul class="bl"><li>A daily Google Sheets system used by field staff.</li><li>Features: barcode tracking, last-dose date capture, automated status checks and follow-up classification.</li></ul>
+    <div class="foot"><div class="chips"><span class="chip">Google Sheets</span></div><div class="acts"><span class="bx">Case study</span></div></div>
+  </article><article class="pc" data-cats="Data &amp; MIS">
+    <div class="top"><span class="num">08</span><span class="cat">Data &amp; MIS</span></div>
+    <h3><a href="#p-programme-dashboards">Programme Dashboards</a></h3>
+    <p>DS/PC monitoring dashboards and periodic programme summaries.</p>
+    <ul class="bl"><li>Dashboards and periodic summaries used for programme review.</li><li>Built with Excel, Power BI, Google Sheets and Looker Studio.</li></ul>
+    <div class="foot"><div class="chips"><span class="chip">Dashboards</span></div><div class="acts"><span class="bx">Case study</span></div></div>
+  </article><article class="pc" data-cats="Data &amp; MIS">
+    <div class="top"><span class="num">09</span><span class="cat">Data &amp; MIS</span></div>
+    <h3><a href="#p-data-processing-and-validation">Data Processing and Validation</a></h3>
+    <p>Utilities that find missing values, duplicates, invalid formats and inconsistent records.</p>
+    <ul class="bl"><li>Python utilities using pandas and openpyxl to clean, validate, transform and automate large datasets.</li><li>Checks cover missing values, duplicates, invalid formats and inconsistent records.</li></ul>
+    <div class="foot"><div class="chips"><span class="chip">Python</span></div><div class="acts"><span class="bx">Case study</span></div></div>
+  </article><article class="pc" data-cats="Tech &amp; Security">
+    <div class="top"><span class="num">10</span><span class="cat">Tech &amp; Security</span></div>
+    <h3><a href="#p-linux-and-cybersecurity-practice">Linux and Cybersecurity Practice</a></h3>
+    <p>Hands-on labs on Kali Linux and Parrot OS with Nmap, Wireshark, Burp Suite and Metasploit.</p>
+    <ul class="bl"><li>Hands-on lab practice on Kali Linux and Parrot OS.</li><li>Topics: system troubleshooting, network and service discovery, packet analysis and web application security testing with Nmap, Wireshark, Burp Suite and Metasploit.</li></ul>
+    <div class="foot"><div class="chips"><span class="chip">Lab practice</span></div><div class="acts"><span class="bx">Case study</span></div></div>
+  </article></div>
   </div>
-  <div id="detail" class="dt" hidden></div>
+  <div id="detail" class="dt" hidden=""></div>
 </div></section>
 
 <section id="journey"><div class="wrap jgrid">
-  <div><p class="k">Track record</p><h2 class="h">Built fast.<em>Shipped real.</em></h2><div id="bigstat"></div></div>
-  <div id="timeline"></div>
+  <div><p class="k">Track record</p><h2 class="h">Built fast.<em>Shipped real.</em></h2><div id="bigstat"><div class="bigstat">2.6</div><p>Years of experience</p></div></div>
+  <div id="timeline"><p class="sub">Experience</p><div class="jl"><details class="jr" open=""><summary><div><h4>MIS &amp; IT Officer</h4><p>NLR India Foundation, New Delhi</p></div><span class="yr">Nov 2026 – Present</span><i class="pm">+</i></summary><ul class="bl"><li>Supported data management and monitoring for the PEP++ study.</li><li>Supported data management and monitoring for the TIFA project.</li><li>Developed the TIFA MIS Data Entry System to support project data entry and management.</li><li>Developed an Android app with a 75-metre radius circle feature for field teams.</li><li>Collected and consolidated data using Google Forms, Microsoft Forms, and KoboToolbox.</li><li>Cleaned and validated datasets, identifying missing, duplicate, inconsistent, or incorrectly formatted records.</li><li>Coordinated with project teams to verify information and correct data issues.</li><li>Maintained data quality through completeness checks, validation rules, and consistent data formats.</li><li>Managed project trackers and datasets in Google Sheets.</li><li>Developed and maintained dashboards in Looker Studio for project monitoring and reporting.</li><li>Used Google Apps Script to automate tasks and improve data management workflows.</li><li>Supported teams with digital data collection tools, reporting processes, and troubleshooting.</li></ul></details><details class="jr"><summary><div><h4>Finance, Admin &amp; GIS-IT Officer</h4><p>NLR India Foundation, Chandauli</p></div><span class="yr">March 2025 – Nov 2026</span><i class="pm">+</i></summary><ul class="bl"><li>Collected, cleaned, and organized GIS data.</li><li>Updated maps, layers, and spatial datasets using QGIS or ArcGIS.</li><li>Linked field data with project locations and mapped information.</li><li>Prepared thematic maps, location plans, or GIS reports for project teams.</li><li>Provided basic support for computers, printers, software, and office networks.</li><li>Managed user accounts, digital files, backups, and records.</li><li>Combined finance, administrative, and project information to support reporting.</li></ul></details><details class="jr"><summary><div><h4>Finance &amp; Admin Officer</h4><p>NLR India Foundation, Chandauli</p></div><span class="yr">May 2024 – March 2025</span><i class="pm">+</i></summary><ul class="bl"><li>Maintained day-to-day financial records and transaction documentation.</li><li>Prepared or checked bills, invoices, vouchers, and payment documents.</li><li>Updated cashbooks, ledgers, and expense records; supported bank reconciliations.</li><li>Prepared budgets and expenditure reports, and tracked spending against budgets.</li><li>Managed staff travel, procurement, attendance, or reimbursement paperwork.</li><li>Coordinated office supplies, assets, vendor records, and administrative files.</li><li>Organized supporting documents for audits.</li><li>Prepared regular finance and administrative summaries for management.</li></ul></details></div><p class="sub">Education</p><div class="jl"><div class="jr"><div class="sum"><div><h4>Master of Computer Applications (MCA)</h4><p>Galgotias University</p></div><span class="yr">2024</span></div></div><div class="jr"><div class="sum"><div><h4>Bachelor of Computer Applications (BCA)</h4><p>Veer Bahadur Singh Purvanchal University</p></div><span class="yr">2021</span></div></div><div class="jr"><div class="sum"><div><h4>Intermediate (12th)</h4><p>B.N.S English School</p></div><span class="yr">2018</span></div></div><div class="jr"><div class="sum"><div><h4>Highschool (10th)</h4><p>Universal Public School</p></div><span class="yr">2016</span></div></div></div></div>
 </div></section>
 
 <section id="about"><div class="wrap">
   <p class="k">About me</p><h2 class="h">Not just data.<em>Data that works.</em></h2>
-  <div class="acols" id="abouttext"></div>
-  <div class="facts" id="facts"></div>
+  <div class="acols" id="abouttext"><p>I am an MIS and IT professional with over two years of experience in the development and NGO sector. I have progressed from Finance and Administration work in Chandauli to Finance, Administration and GIS-IT, and now work as an MIS &amp; IT Officer at NLR India Foundation.</p><p>My work focuses on field data systems, data quality, reporting, dashboards, and digital data collection. I clean and validate data, coordinate with teams to resolve errors, and build tools that support accurate reporting and field operations. I have supported data management and monitoring for the PEP++ study and TIFA project, developed the TIFA MIS Data Entry System, and created an Android app with a 75-metre radius feature for field teams. I also work with Google Sheets, Looker Studio, Google Apps Script, KoboToolbox, Google Forms, and Microsoft Forms.</p></div>
+  <div class="facts" id="facts"><div>Role<b>MIS &amp; IT Expert</b></div><div>From<b>Delhi NCR</b></div><div>Languages<b>Hindi, English</b></div><div>Email<b>srivastaaman870@gmail.com</b></div></div>
   <div class="boxes">
-    <div class="box"><p class="k">What I do</p><div id="svc"></div></div>
-    <div class="box"><p class="k">Skills</p><div id="skills"></div></div>
+    <div class="box"><p class="k">What I do</p><div id="svc"><div class="it"><h5>MIS and database management</h5><p>Project data systems that keep field information complete, consistent and timely.</p></div><div class="it"><h5>Data quality and Python automation</h5><p>Cleaning, validation and reconciliation of large datasets with pandas and openpyxl.</p></div><div class="it"><h5>Dashboards and reporting</h5><p>Reports and visualizations in Excel, Power BI, Google Sheets and Looker Studio.</p></div><div class="it"><h5>Digital data collection</h5><p>KoboToolbox and REDCap forms, data extraction, REDCap API and monitoring.</p></div><div class="it"><h5>GIS and mapping</h5><p>Block-level maps and hotspot visualizations using QGIS and field coordinates.</p></div><div class="it"><h5>IT and field support</h5><p>Troubleshooting apps, data workflows and connectivity on Linux and Windows.</p></div></div></div>
+    <div class="box"><p class="k">Skills</p><div id="skills"><div class="sg"><span>Data collection &amp; Validation</span><div class="chips"><span class="chip">KoboToolbox</span><span class="chip">REDCap</span><span class="chip">Google Forms</span><span class="chip">Microsoft Forms</span><span class="chip">Digital Form Design</span><span class="chip">Data Validation</span><span class="chip">Customised application development</span></div></div><div class="sg"><span>Dashboard and reporting</span><div class="chips"><span class="chip">Power BI</span><span class="chip">Looker Studio</span><span class="chip">Automation</span><span class="chip">Advance Excel &amp; Copilot</span></div></div><div class="sg"><span>Database and programming</span><div class="chips"><span class="chip">SQL</span><span class="chip">MySQL</span><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">openpyxl</span><span class="chip">Google Apps Script</span><span class="chip">Bash</span><span class="chip">REST APIs</span><span class="chip">REDCap API</span></div></div><div class="sg"><span>GIS</span><div class="chips"><span class="chip">QGIS</span><span class="chip">GPX Viewer</span><span class="chip">Spatial Analysis</span><span class="chip">Map Preparation</span><span class="chip">Hotspot maps</span><span class="chip">Buffer analysis</span></div></div><div class="sg"><span>Systems</span><div class="chips"><span class="chip">Linux</span><span class="chip">Ubuntu</span><span class="chip">Windows</span><span class="chip">Command-Line Interface (CLI)</span><span class="chip">TCP/IP</span><span class="chip">DNS</span><span class="chip">SSH</span><span class="chip">Git</span><span class="chip">IT Troubleshooting</span><span class="chip">Android App Development</span></div></div><div class="sg"><span>Security</span><div class="chips"><span class="chip">Parrot OS</span><span class="chip">Kali Linux</span><span class="chip">Nmap</span><span class="chip">Wireshark</span><span class="chip">Burp Suite</span><span class="chip">Metasploit</span><span class="chip">Responsible Security Testing</span></div></div></div></div>
     <div class="col">
-      <div class="box" id="certbox"><p class="k">Certifications</p><ul class="cl" id="certs"></ul></div>
-      <div class="quote" id="quotebox"><q id="quote"></q><span id="qby"></span></div>
+      <div class="box" id="certbox"><p class="k">Certifications</p><ul class="cl" id="certs"><li>Palo Alto Networks - Cybersecurity Virtual Internship</li><li>Cisco - Introduction to Cybersecurity</li><li>Cisco - Cybersecurity Essentials</li><li>Cisco - Networking Basics</li><li>Cisco - Networking Devices and Initial Configuration</li><li>NIELIT - Course on Computer Concepts (CCC)</li><li>IBM - Cybersecurity Fundamentals</li><li>Juniper Networks - JNCIA-Junos</li><li>Skill India - Domestic Data Entry Operator (English)</li><li>Skill India - Domestic Data Entry Operator (Hindi)</li><li>Securis Academy - Digital Forensics Fundamentals</li></ul></div>
+      <div class="quote" id="quotebox"><q id="quote">Clean data, reliable systems, and tools that people in the field actually use.</q><span id="qby">— Aman Srivastava</span></div>
     </div>
   </div>
 </div></section>
 
 <section id="research"><div class="wrap">
   <p class="k">Publications</p><h2 class="h">Research<em>papers.</em></h2>
-  <div class="rc" id="res"></div>
+  <div class="rc" id="res"><article class="pc"><div class="top"><span class="num">01</span><span class="cat">IJERCSE · Vol. 10, Issue 9, pp. 23-26 · September 2023</span></div><h3>Efficient Mechanism for Human Stress Detection using Machine Learning</h3><p>Co-authored with Ashish Pandey and Adarsh Tripathi. Stress detection from physiological and demographic features, including SVM classification. Online ISSN 2394-2320.</p><div class="foot"><span></span><a class="bx" href="https://ijercse.com/viewabstract.php?id=16474&amp;volume=Volume10&amp;issue=Issue9" target="_blank" rel="noopener">Read paper ↗</a></div></article><article class="pc"><div class="top"><span class="num">02</span><span class="cat">Cybersecurity and privacy</span></div><h3>Literature Survey on Keylogger</h3><p>Review of software, hardware and wireless keyloggers, their risks, detection, prevention and ethical use.</p></article></div>
 </div></section>
 
 <section id="contact"><div class="wrap cgrid">
   <div><p class="k">Contact</p><h2 class="h">Let's work<em>together.</em></h2></div>
-  <div id="contacts"></div>
+  <div id="contacts"><div class="cr"><div><small>Email (click to copy)</small><a href="mailto:srivastaaman870@gmail.com">srivastaaman870@gmail.com</a></div><button class="cp" data-copy="srivastaaman870@gmail.com">Copy</button></div><div class="cr"><div><small>Phone (click to copy)</small><a href="tel:+918543037453">+91 85430 37453</a></div><button class="cp" data-copy="+91 85430 37453">Copy</button></div><div class="cr"><div><small>LinkedIn</small><a href="https://linkedin.com/in/aman-kumar-srivastava-1112bb275" target="_blank" rel="noopener">https://linkedin.com/in/aman-kumar-srivastava-1112bb275</a></div></div><div class="cr"><div><small>Address</small><span class="v">Mirzapur, Uttar Pradesh</span></div></div></div>
 </div></section>
 </main>
-
-<footer><div class="wrap"><span>&copy; <span id="yr"></span> <span data-name></span></span><a href="#home">Back to top &uarr;</a></div></footer>
+<footer><div class="wrap"><span>© <span id="yr">2026</span> <span data-name="">Aman Srivastava</span></span><button class="fxb" id="fxbtn" type="button" title="Turn animated effects on or off">Animations: <b id="fxs">Reduced</b></button><a href="#home">Back to top ↑</a></div></footer>
+<!--/PRE-->
 <div id="lb" hidden><img alt=""></div>
-<noscript><p style="padding:20px;color:#f4f4f1">Please enable JavaScript to view this portfolio.</p></noscript>
 
 <script>
 // Paste your Google Sheet link between the quotes (the sheet must be shared as "Anyone with the link: Viewer").
 const SHEET_URL = "https://docs.google.com/spreadsheets/d/1I1gSdsbhso5zl8rWFhknBOEszRdHtEfaEc8L4_ktG70/edit?usp=sharing";
 
 // Backup copy of the content, shown only if the sheet cannot be loaded.
-const DEFAULT = [["profile", "name", "", "", "Aman Srivastava", "", "", "", ""], ["profile", "role", "", "", "MIS & IT Officer", "", "", "", ""], ["profile", "location", "", "", "New Delhi, India", "", "", "", ""], ["profile", "hometown", "", "", "Mirzapur, Uttar Pradesh", "", "", "", ""], ["profile", "headline", "", "", "MIS and IT professional in the development and NGO sector", "", "", "", ""], ["profile", "email", "", "", "srivastaaman870@gmail.com", "", "", "", ""], ["profile", "phone", "", "", "+91 85430 37453", "", "", "", ""], ["profile", "linkedin", "", "", "https://linkedin.com/in/aman-kumar-srivastava-1112bb275", "", "", "", ""], ["profile", "address", "", "", "Mirzapur, Uttar Pradesh 231302", "", "", "", ""], ["profile", "languages", "", "", "Hindi, English", "", "", "", ""], ["profile", "photo", "", "", "profile.png", "", "", "", ""], ["profile", "cv", "", "", "", "", "", "", ""], ["typed", "MIS & IT Officer", "", "", "", "", "", "", ""], ["typed", "Data Analyst", "", "", "", "", "", "", ""], ["typed", "GIS Mapper", "", "", "", "", "", "", ""], ["typed", "Python & Dashboard Builder", "", "", "", "", "", "", ""], ["about", "", "", "", "I am an MIS and IT professional with over two years of experience in the development and NGO sector. I have progressed from Finance and Administration work in Chandauli to Finance, Administration and GIS-IT, and now work as an MIS & IT Officer at NLR India Foundation.", "", "", "", ""], ["about", "", "", "", "My work focuses on field data systems, data quality, reporting, dashboards, and digital data collection. I clean and validate data, coordinate with teams to resolve errors, and build tools that support accurate reporting and field operations. I have supported data management and monitoring for the PEP++ study and TIFA project, developed the TIFA MIS Data Entry System, and created an Android app with a 75-metre radius feature for field teams. I also work with Google Sheets, Looker Studio, Google Apps Script, KoboToolbox, Google Forms, and Microsoft Forms.", "", "", "", ""], ["stat", "2+", "", "", "Years of experience", "", "", "", ""], ["stat", "2", "", "", "Research papers", "", "", "", ""], ["stat", "4", "", "", "Certifications", "", "", "", ""], ["service", "MIS and database management", "", "", "Project data systems that keep field information complete, consistent and timely.", "", "", "", ""], ["service", "Data quality and Python automation", "", "", "Cleaning, validation and reconciliation of large datasets with pandas and openpyxl.", "", "", "", ""], ["service", "Dashboards and reporting", "", "", "Reports and visualizations in Excel, Power BI, Google Sheets and Looker Studio.", "", "", "", ""], ["service", "Digital data collection", "", "", "KoboToolbox and REDCap forms, data extraction, REDCap API and monitoring.", "", "", "", ""], ["service", "GIS and mapping", "", "", "Block-level maps and hotspot visualizations using QGIS and field coordinates.", "", "", "", ""], ["service", "IT and field support", "", "", "Troubleshooting apps, data workflows and connectivity on Linux and Windows.", "", "", "", ""], ["experience", "MIS & IT Officer", "NLR India Foundation, New Delhi", "Nov 2026 – Present", "| Supported data management and monitoring for the PEP++ study.\n| Supported data management and monitoring for the TIFA project.\n| Developed the TIFA MIS Data Entry System to support project data entry and management.\n| Developed an Android app with a 75-metre radius circle feature for field teams.\n| Collected and consolidated data using Google Forms, Microsoft Forms, and KoboToolbox.\n| Cleaned and validated datasets, identifying missing, duplicate, inconsistent, or incorrectly formatted records.\n| Coordinated with project teams to verify information and correct data issues.\n| Maintained data quality through completeness checks, validation rules, and consistent data formats.\n| Managed project trackers and datasets in Google Sheets.\n| Developed and maintained dashboards in Looker Studio for project monitoring and reporting.\n| Used Google Apps Script to automate tasks and improve data management workflows.\n| Supported teams with digital data collection tools, reporting processes, and troubleshooting.", "", "", "", ""], ["experience", "Finance, Admin & GIS-IT Officer", "NLR India Foundation, Chandauli", "March 2025 – Nov 2026", "| Collected, cleaned, and organized GIS data.\n| Updated maps, layers, and spatial datasets using QGIS or ArcGIS.\n| Linked field data with project locations and mapped information.\n| Prepared thematic maps, location plans, or GIS reports for project teams.\n| Provided basic support for computers, printers, software, and office networks.\n| Managed user accounts, digital files, backups, and records.\n| Combined finance, administrative, and project information to support reporting.", "", "", "", ""], ["experience", "Finance & Admin Officer", "NLR India Foundation, Chandauli", "May 2024 – March 2025", "| Maintained day-to-day financial records and transaction documentation.\n| Prepared or checked bills, invoices, vouchers, and payment documents.\n| Updated cashbooks, ledgers, and expense records; supported bank reconciliations.\n| Prepared budgets and expenditure reports, and tracked spending against budgets.\n| Managed staff travel, procurement, attendance, or reimbursement paperwork.\n| Coordinated office supplies, assets, vendor records, and administrative files.\n| Organized supporting documents for audits.\n| Prepared regular finance and administrative summaries for management.", "", "", "", ""], ["education", "Master of Computer Applications (MCA)", "Galgotias University", "2024", "", "", "", "", ""], ["education", "Bachelor of Computer Applications (BCA)", "Veer Bahadur Singh Purvanchal University", "2021", "", "", "", "", ""], ["certification", "Palo Alto Networks Cybersecurity Virtual Internship", "", "", "", "", "", "", ""], ["certification", "Cisco Cybersecurity Essentials", "", "", "", "", "", "", ""], ["certification", "IBM Cybersecurity Fundamentals", "", "", "", "", "", "", ""], ["certification", "Juniper Networks JNCIA-Junos", "", "", "", "", "", "", ""], ["skill", "Office and reporting", "", "", "Advanced Excel, Microsoft Word, Microsoft PowerPoint, Google Sheets, Power BI, Looker Studio, MIS Reporting, Dashboard Development", "", "", "", ""], ["skill", "Data collection", "", "", "KoboToolbox, REDCap, Google Forms, Microsoft Forms, Digital Form Design, Data Validation, Field Data Collection", "", "", "", ""], ["skill", "Database and programming", "", "", "SQL, MySQL Fundamentals, Python, pandas, openpyxl, Google Apps Script, Bash, REST APIs, REDCap API, Data Cleaning, Data Quality Checks", "", "", "", ""], ["skill", "GIS", "", "", "QGIS, GPX Viewer, Coordinate Data Management, Spatial Analysis, Map Preparation, Field Location Support", "", "", "", ""], ["skill", "Systems", "", "", "Linux, Ubuntu, Windows, Command-Line Interface (CLI), TCP/IP, DNS, SSH, Git, IT Troubleshooting, Android App Development", "", "", "", ""], ["skill", "Security", "", "", "Kali Linux, Parrot OS, Nmap, Wireshark, Burp Suite, Metasploit, Responsible Security Testing", "", "", "", ""], ["research", "Efficient Mechanism for Human Stress Detection using Machine Learning", "", "IJERCSE · Vol. 10, Issue 9, pp. 23-26 · September 2023", "Co-authored with Ashish Pandey and Adarsh Tripathi. Stress detection from physiological and demographic features, including SVM classification. Online ISSN 2394-2320.", "", "", "", ""], ["research", "Literature Survey on Keylogger", "", "Cybersecurity and privacy", "Review of software, hardware and wireless keyloggers, their risks, detection, prevention and ethical use.", "", "", "", ""], ["project", "GIS Portfolio", "GIS", "QGIS · Mapping", "Maps and spatial work: buffer analysis, block-level hotspot maps and follow-up mapping.", "", "", "", "Spatial work on contact tracing and field planning: buffer analysis around index cases, hotspot maps and follow-up mapping."], ["project", "Geo Positioning Data: 75 m Circle App", "GIS, Apps", "Android", "Android app that helps field teams assess and map index cases within a 75 metre circle during campaign activities.", "", "", "", "Field staff use it on their phones to check which households fall inside the circle around an index case, so contact tracing and screening can be planned on the ground.|Built by me as part of the PEP++ study field work."], ["project", "TIFA MIS Data Entry System", "Data & MIS, Apps", "Google Sheets · Apps Script · Netlify", "Mobile-friendly data entry system for TB screening camps, with role-based access and follow-up updates.", "", "", "", "Mobile-friendly MIS for entering and following up TB screening camp data, built on Google Sheets, Apps Script and a Netlify web app.|Role-based access: data entry users, project manager and supervisor each see only what they need. Teams see only their own records.|Camp IDs are generated from district, block and location (for example JD-NR-GN-00001), so any camp can be found quickly.|Follow-up fields can be filled days later; later changes go through admin approval. An audit log records every action.|Includes offline save for weak-network camps, dashboards with charts, export to slides and a dark mode."], ["project", "PEP++ Study", "Data & MIS", "Research project", "Data management and monitoring for a multi-country research project: follow-up tracking, consolidation, quality checks and summaries.", "", "", "", "Data management and monitoring support for a multi-country research project.|Work included field follow-up tracking, consolidating study data, data quality checks, reconciling records and preparing monitoring summaries."], ["project", "Field Follow-up MIS", "Data & MIS", "Google Sheets", "Daily follow-up system with barcode tracking, last-dose capture and automated status classification.", "", "", "", "A daily Google Sheets system used by field staff.|Features: barcode tracking, last-dose date capture, automated status checks and follow-up classification."], ["project", "Programme Dashboards", "Data & MIS", "Dashboards", "DS/PC monitoring dashboards and periodic programme summaries.", "", "", "", "Dashboards and periodic summaries used for programme review.|Built with Excel, Power BI, Google Sheets and Looker Studio."], ["project", "Data Processing and Validation", "Data & MIS", "Python", "Utilities that find missing values, duplicates, invalid formats and inconsistent records.", "", "", "", "Python utilities using pandas and openpyxl to clean, validate, transform and automate large datasets.|Checks cover missing values, duplicates, invalid formats and inconsistent records."], ["project", "Linux and Cybersecurity Practice", "Tech & Security", "Lab practice", "Hands-on labs on Kali Linux and Parrot OS with Nmap, Wireshark, Burp Suite and Metasploit.", "", "", "", "Hands-on lab practice on Kali Linux and Parrot OS.|Topics: system troubleshooting, network and service discovery, packet analysis and web application security testing with Nmap, Wireshark, Burp Suite and Metasploit."], ["gis", "Buffer analysis", "", "QGIS", "75 metre circles around index case locations to see what falls nearby.", "", "", "", ""], ["gis", "Block-level hotspot maps", "", "QGIS", "Hotspot visualizations from field coordinates that support programme monitoring.", "", "", "", ""], ["gis", "Field planning maps", "", "Coordinates · GPX", "Spatial outputs that help field teams plan their work.", "", "", "", ""]];
+const DEFAULT = [["profile", "name", "", "", "Aman Srivastava", "", "", "", ""], ["profile", "role", "", "", "MIS & IT Expert", "", "", "", ""], ["profile", "location", "", "", "New Delhi, India", "", "", "", ""], ["profile", "hometown", "", "", "Delhi NCR", "", "", "", ""], ["profile", "headline", "", "", "MIS and IT professional in the development and NGO sector", "", "", "", ""], ["profile", "email", "", "", "srivastaaman870@gmail.com", "", "", "", ""], ["profile", "phone", "", "", "+91 85430 37453", "", "", "", ""], ["profile", "linkedin", "", "", "https://linkedin.com/in/aman-kumar-srivastava-1112bb275", "", "", "", ""], ["profile", "address", "", "", "Mirzapur, Uttar Pradesh", "", "", "", ""], ["profile", "languages", "", "", "Hindi, English", "", "", "", ""], ["profile", "photo", "", "", "Portrait Profile.png", "", "", "", ""], ["profile", "cv", "", "", "", "", "", "", ""], ["profile", "quote", "", "", "Clean data, reliable systems, and tools that people in the field actually use.", "", "", "", ""], ["typed", "MIS & IT Expert", "", "", "", "", "", "", ""], ["typed", "Data Analyst", "", "", "", "", "", "", ""], ["typed", "GIS Mapper", "", "", "", "", "", "", ""], ["typed", "Python & Dashboard Builder", "", "", "", "", "", "", ""], ["about", "", "", "", "I am an MIS and IT professional with over two years of experience in the development and NGO sector. I have progressed from Finance and Administration work in Chandauli to Finance, Administration and GIS-IT, and now work as an MIS & IT Officer at NLR India Foundation.", "", "", "", ""], ["about", "", "", "", "My work focuses on field data systems, data quality, reporting, dashboards, and digital data collection. I clean and validate data, coordinate with teams to resolve errors, and build tools that support accurate reporting and field operations. I have supported data management and monitoring for the PEP++ study and TIFA project, developed the TIFA MIS Data Entry System, and created an Android app with a 75-metre radius feature for field teams. I also work with Google Sheets, Looker Studio, Google Apps Script, KoboToolbox, Google Forms, and Microsoft Forms.", "", "", "", ""], ["stat", "2.6", "", "", "Years of experience", "", "", "", ""], ["stat", "2", "", "", "Research papers", "", "", "", ""], ["stat", "11", "", "", "Certifications", "", "", "", ""], ["service", "MIS and database management", "", "", "Project data systems that keep field information complete, consistent and timely.", "", "", "", ""], ["service", "Data quality and Python automation", "", "", "Cleaning, validation and reconciliation of large datasets with pandas and openpyxl.", "", "", "", ""], ["service", "Dashboards and reporting", "", "", "Reports and visualizations in Excel, Power BI, Google Sheets and Looker Studio.", "", "", "", ""], ["service", "Digital data collection", "", "", "KoboToolbox and REDCap forms, data extraction, REDCap API and monitoring.", "", "", "", ""], ["service", "GIS and mapping", "", "", "Block-level maps and hotspot visualizations using QGIS and field coordinates.", "", "", "", ""], ["service", "IT and field support", "", "", "Troubleshooting apps, data workflows and connectivity on Linux and Windows.", "", "", "", ""], ["experience", "MIS & IT Officer", "NLR India Foundation, New Delhi", "Nov 2026 – Present", "| Supported data management and monitoring for the PEP++ study.\n| Supported data management and monitoring for the TIFA project.\n| Developed the TIFA MIS Data Entry System to support project data entry and management.\n| Developed an Android app with a 75-metre radius circle feature for field teams.\n| Collected and consolidated data using Google Forms, Microsoft Forms, and KoboToolbox.\n| Cleaned and validated datasets, identifying missing, duplicate, inconsistent, or incorrectly formatted records.\n| Coordinated with project teams to verify information and correct data issues.\n| Maintained data quality through completeness checks, validation rules, and consistent data formats.\n| Managed project trackers and datasets in Google Sheets.\n| Developed and maintained dashboards in Looker Studio for project monitoring and reporting.\n| Used Google Apps Script to automate tasks and improve data management workflows.\n| Supported teams with digital data collection tools, reporting processes, and troubleshooting.", "", "", "", ""], ["experience", "Finance, Admin & GIS-IT Officer", "NLR India Foundation, Chandauli", "March 2025 – Nov 2026", "| Collected, cleaned, and organized GIS data.\n| Updated maps, layers, and spatial datasets using QGIS or ArcGIS.\n| Linked field data with project locations and mapped information.\n| Prepared thematic maps, location plans, or GIS reports for project teams.\n| Provided basic support for computers, printers, software, and office networks.\n| Managed user accounts, digital files, backups, and records.\n| Combined finance, administrative, and project information to support reporting.", "", "", "", ""], ["experience", "Finance & Admin Officer", "NLR India Foundation, Chandauli", "May 2024 – March 2025", "| Maintained day-to-day financial records and transaction documentation.\n| Prepared or checked bills, invoices, vouchers, and payment documents.\n| Updated cashbooks, ledgers, and expense records; supported bank reconciliations.\n| Prepared budgets and expenditure reports, and tracked spending against budgets.\n| Managed staff travel, procurement, attendance, or reimbursement paperwork.\n| Coordinated office supplies, assets, vendor records, and administrative files.\n| Organized supporting documents for audits.\n| Prepared regular finance and administrative summaries for management.", "", "", "", ""], ["education", "Master of Computer Applications (MCA)", "Galgotias University", "2024", "", "", "", "", ""], ["education", "Bachelor of Computer Applications (BCA)", "Veer Bahadur Singh Purvanchal University", "2021", "", "", "", "", ""], ["education", "Intermediate (12th)", "B.N.S English School", "2018", "", "", "", "", ""], ["education", "Highschool (10th)", "Universal Public School", "2016", "", "", "", "", ""], ["certification", "Palo Alto Networks - Cybersecurity Virtual Internship", "", "", "", "", "", "", ""], ["certification", "Cisco - Introduction to Cybersecurity", "", "", "", "", "", "", ""], ["certification", "Cisco - Cybersecurity Essentials", "", "", "", "", "", "", ""], ["certification", "Cisco - Networking Basics", "", "", "", "", "", "", ""], ["certification", "Cisco - Networking Devices and Initial Configuration", "", "", "", "", "", "", ""], ["certification", "NIELIT - Course on Computer Concepts (CCC)", "", "", "", "", "", "", ""], ["certification", "IBM - Cybersecurity Fundamentals", "", "", "", "", "", "", ""], ["certification", "Juniper Networks - JNCIA-Junos", "", "", "", "", "", "", ""], ["certification", "Skill India - Domestic Data Entry Operator (English)", "", "", "", "", "", "", ""], ["certification", "Skill India - Domestic Data Entry Operator (Hindi)", "", "", "", "", "", "", ""], ["certification", "Securis Academy - Digital Forensics Fundamentals", "", "", "", "", "", "", ""], ["skill", "Data collection & Validation", "", "", "KoboToolbox, REDCap, Google Forms, Microsoft Forms, Digital Form Design, Data Validation, Customised application development", "", "", "", ""], ["skill", "Dashboard and reporting", "", "", "Power BI, Looker Studio, Automation, Advance Excel & Copilot", "", "", "", ""], ["skill", "Database and programming", "", "", "SQL, MySQL, Python, pandas, openpyxl, Google Apps Script, Bash, REST APIs, REDCap API", "", "", "", ""], ["skill", "GIS", "", "", "QGIS, GPX Viewer, Spatial Analysis, Map Preparation, Hotspot maps, Buffer analysis", "", "", "", ""], ["skill", "Systems", "", "", "Linux, Ubuntu, Windows, Command-Line Interface (CLI), TCP/IP, DNS, SSH, Git, IT Troubleshooting, Android App Development", "", "", "", ""], ["skill", "Security", "", "", "Parrot OS, Kali Linux, Nmap, Wireshark, Burp Suite, Metasploit, Responsible Security Testing", "", "", "", ""], ["research", "Efficient Mechanism for Human Stress Detection using Machine Learning", "", "IJERCSE · Vol. 10, Issue 9, pp. 23-26 · September 2023", "Co-authored with Ashish Pandey and Adarsh Tripathi. Stress detection from physiological and demographic features, including SVM classification. Online ISSN 2394-2320.", "", "https://ijercse.com/viewabstract.php?id=16474&volume=Volume10&issue=Issue9", "", ""], ["research", "Literature Survey on Keylogger", "", "Cybersecurity and privacy", "Review of software, hardware and wireless keyloggers, their risks, detection, prevention and ethical use.", "", "", "", ""], ["project", "GIS Mapping", "GIS", "QGIS · Mapping", "Maps and spatial work: buffer analysis, block-level hotspot maps and follow-up mapping.", "", "", "images/GIS_1.png, images/GIS_2.png, images/300m_circle_boundry_2.png, images/300m_circle_boundry_3.png, images/300m_circle_boundry_4.png, images/300m_circle_boundry_5.png, images/300m_circle_boundry_6.png, images/300m_circle_boundry_7.png", "Spatial work on contact tracing and field planning: buffer analysis around index cases, hotspot maps and follow-up mapping."], ["project", "Geo Positioning Android App: 75 m Circle App", "GIS, Apps", "Android", "Android app that helps field teams assess and map index cases within a 75 metre circle during blanket campaign activities.", "", "", "images/Geo_positioning_app.jpeg, images/Geo_Positioning_app_circle.jpg", "Field staff use it on their phones to check which households fall inside the circle around an index case, so contact tracing and screening can be planned on the ground.|Built by me as part of the PEP++ study field work."], ["project", "TIFA MIS Data Entry System", "Data & MIS, Apps", "Google Sheets · Apps Script · Netlify", "Mobile-friendly data entry system for TB screening camps, with role-based access and follow-up updates.", "", "https://tifa-mis-haryana.netlify.app/", "images/MIS_login_page.png, images/MIS_New_Entry_Page.png, images/MIS_Dashboard_Page.png, images/MIS_Chart_Page.png, images/MIS_Records_Page.png, images/MIS_Edit_Request_Page.png, images/MIS_Approvals_Page.png, images/MIS_Users_Page.png, images/MIS_Export_Data_Page.png, images/MIS_New_Entry_Page_For_User.png, images/MIS_Dashboard_Page_For_Supervisor.png", "Mobile-friendly MIS for entering and following up TB screening camp data, built on Google Sheets, Apps Script and a Netlify web app.|Role-based access: data entry users, project manager and supervisor each see only what they need. Teams see only their own records.|Camp IDs are generated from district, block and location (for example JD-NR-GN-00001), so any camp can be found quickly.|Follow-up fields can be filled days later; later changes go through admin approval. An audit log records every action.|Includes offline save for weak-network camps, dashboards with charts, export to slides and a dark mode."], ["project", "Lantern drift game", "Apps, Browser game", "JavaScript · Canvas · Netlify", "Browser arcade game with a public top-score board, no login, and scores checked by replaying each game on the server.", "", "https://raat-ka-diya.netlify.app", "images/01-gameplay-flare.png, images/02-gameplay-sparks.png, images/03-how-to-play-desktop.png, images/04-how-to-play-mobile.png, images/05-how-a-score-is-checked.png", "Lantern drift is a small arcade game that runs in the browser. You steer a lantern through the night, collect sparks to refill its oil, and flare the light to scare off bats. When the oil runs out, the game ends. Players type a name and their best score goes on a public top-10 board. | The problem: a score sent from a browser can be edited, so an open leaderboard is easy to fill with fake results. | My approach: the server gives each game a signed random seed. The browser sends the score together with a recording of every input. The server plays the recording again with the same rules and rejects the score if it does not match. Each ticket works once, a game cannot be sent faster than real time, and a name belongs to the first device that used it. | Tech: JavaScript, HTML5 Canvas, Netlify (static site and serverless function)."], ["project", "Shubh Sandesh: Animated Wish Cards", "Web App, Website, Apps", "HTML · CSS · JavaScript · Supabase · Netlify", "A web app to create and share personalised animated greeting cards through a link, for birthdays, festivals and other occasions.", "", "https://shubhsandesh.netlify.app", "images/shubh_1_create.png, images/shubh_2_christmas_card.png, images/shubh_3_birthday_open.png, images/shubh_4_diwali_hindi.png, images/shubh_5_newyear_card.png", "Shubh Sandesh lets anyone create a personalised greeting card and share it with a link, including directly on WhatsApp.|29 occasion options, each with its own colours, icon and animation, shown as a card that opens on tap with the sender's and receiver's names.|Available in Hinglish, Hindi and English, with an optional custom message and photo.|Runs entirely in the browser with no server or database; the card data is carried inside the link itself."], ["project", "PEP++ Study", "Data & MIS", "Research project", "Data management and monitoring for a multi-country research project: follow-up tracking, consolidation, quality checks and summaries.", "", "", "", "Data management and monitoring support for a multi-country research project.|Work included field follow-up tracking, consolidating study data, data quality checks, reconciling records and preparing monitoring summaries."], ["project", "Field Follow-up MIS", "Data & MIS", "Google Sheets", "Daily follow-up system with barcode tracking, last-dose capture and automated status classification.", "", "", "", "A daily Google Sheets system used by field staff.|Features: barcode tracking, last-dose date capture, automated status checks and follow-up classification."], ["project", "Programme Dashboards", "Data & MIS", "Dashboards", "DS/PC monitoring dashboards and periodic programme summaries.", "", "", "", "Dashboards and periodic summaries used for programme review.|Built with Excel, Power BI, Google Sheets and Looker Studio."], ["project", "Data Processing and Validation", "Data & MIS", "Python", "Utilities that find missing values, duplicates, invalid formats and inconsistent records.", "", "", "", "Python utilities using pandas and openpyxl to clean, validate, transform and automate large datasets.|Checks cover missing values, duplicates, invalid formats and inconsistent records."], ["project", "Linux and Cybersecurity Practice", "Tech & Security", "Lab practice", "Hands-on labs on Kali Linux and Parrot OS with Nmap, Wireshark, Burp Suite and Metasploit.", "", "", "", "Hands-on lab practice on Kali Linux and Parrot OS.|Topics: system troubleshooting, network and service discovery, packet analysis and web application security testing with Nmap, Wireshark, Burp Suite and Metasploit."]];
 
 const $=(s,r=document)=>[...r.querySelectorAll(s)], el=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -262,6 +369,8 @@ const web=s=>http(s)||/^[\w .\/-]+$/.test(s||'');
 const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const imgs=r=>list(r.gallery,/[,|]/).filter(web);
 const bullets=r=>list(r.details,'|').filter(x=>x!==r.text);
+const u=s=>{try{return encodeURI(decodeURI(s))}catch(e){return s}};
+const PRE=/[?&]prerender\b/.test(location.search);
 const KEYS=['section','title','subtitle','tag','text','image','link','gallery','details'];
 
 function parseCSV(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){r.push(f);f=''}else if(c==='\n'){r.push(f);rows.push(r);r=[];f=''}else if(c!=='\r')f+=c}if(f||r.length){r.push(f);rows.push(r)}return rows}
@@ -271,7 +380,7 @@ let rowsNow=[],roles=[],typeTimer=0;
 
 function projectCard(r,i){
   const cover=r.image&&web(r.image)?r.image:imgs(r)[0];
-  const img=cover?`<img class="shot" src="${esc(cover)}" alt="" loading="lazy" onerror="this.remove()">`:'';
+  const img=cover?`<img class="shot" src="${esc(u(cover))}" alt="" loading="lazy" onerror="this.remove()">`:'';
   const bl=bullets(r).slice(0,3),chips=list(r.tag,/[·,|]/);
   const live=http(r.link)?`<a class="bx o" href="${esc(r.link)}" target="_blank" rel="noopener">Live &nearr;</a>`:'';
   return `<article class="pc" data-cats="${esc(list(r.subtitle).join('|'))}">
@@ -293,7 +402,7 @@ function showDetail(r){
   <div class="body">${bullets(r).map(x=>`<p>${esc(x)}</p>`).join('')}</div>
   ${chips.length?`<div class="chips" style="margin-top:22px">${chips.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>`:''}
   ${live?`<div class="btns">${live}</div>`:''}
-  ${all.length?`<div class="shots"><h4>Screenshots</h4><div class="gal">${all.map(s=>`<img src="${esc(s)}" alt="${esc(r.title)} screenshot" loading="lazy" onerror="gone(this)">`).join('')}</div></div>`:''}`}
+  ${all.length?`<div class="shots"><h4>Screenshots</h4><div class="gal">${all.map(s=>`<img src="${esc(u(s))}" alt="${esc(r.title)} screenshot" loading="lazy" onerror="gone(this)">`).join('')}</div></div>`:''}`}
 
 function route(){
   const h=decodeURIComponent(location.hash);
@@ -305,11 +414,36 @@ function route(){
 function startTyping(){
   clearTimeout(typeTimer);const t=el('typed');
   if(!roles.length){t.textContent='';return}
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches||roles.length===1){t.textContent=roles[0];return}
+  if(PRE||roles.length===1){t.textContent=roles[0];return}
   let i=0,n=0,d=1;
   (function tick(){const s=roles[i%roles.length];n+=d;t.textContent=s.slice(0,n);let w=d<0?35:75;
     if(d>0&&n>=s.length){d=-1;w=1600}else if(d<0&&n<=0){d=1;i++;w=250}
     typeTimer=setTimeout(tick,w)})();
+}
+
+function setMeta(id,v){const m=el(id);if(m)m.setAttribute('content',v)}
+function seo(p,by){
+  const name=p.name||'',loc=(p.location||'').split(',').map(s=>s.trim()),city=loc[0]||'',country=loc[1]||'';
+  const toks=[...new Set(by('skill').flatMap(r=>list(r.text)))];
+  const title=p.seo_title||([name,p.role].filter(Boolean).join(' | ')+(city&&p.role?' in '+city:''))||'Portfolio';
+  let desc=p.seo_description;
+  if(!desc){const lead=(p.headline||p.role||'')+'.',tail=p.location?' Based in '+p.location+'.':'';let sk=[];
+    for(const k of toks){const next=lead+' Skills: '+[...sk,k].join(', ')+'.'+tail;if(next.length>158)break;sk.push(k)}
+    desc=lead+(sk.length?' Skills: '+sk.join(', ')+'.':'')+tail}
+  document.title=title;
+  setMeta('m-desc',desc);setMeta('m-ogt',title);setMeta('m-ogd',desc);setMeta('m-twt',title);setMeta('m-twd',desc);
+  const org=((by('experience')[0]||{}).subtitle||'').split(',')[0].trim();
+  const edu=by('education').map(r=>r.subtitle).filter(s=>/university|college|institute/i.test(s));
+  const onweb=/^https?:$/.test(location.protocol);
+  if(onweb){let c=document.querySelector('link[rel=canonical]');if(!c){c=document.createElement('link');c.rel='canonical';document.head.appendChild(c)}c.href=location.origin+location.pathname}
+  const ld={'@context':'https://schema.org','@type':'Person',name,jobTitle:p.role||undefined,description:p.headline||undefined,
+    address:city?{'@type':'PostalAddress',addressLocality:city,addressCountry:country||undefined}:undefined,
+    worksFor:org?{'@type':'Organization',name:org}:undefined,
+    alumniOf:edu.length?edu.map(n=>({'@type':'CollegeOrUniversity',name:n})):undefined,
+    knowsAbout:toks.slice(0,20),sameAs:http(p.linkedin)?[p.linkedin]:undefined,
+    url:onweb?location.origin+location.pathname:undefined,
+    image:onweb&&p.photo&&web(p.photo)?new URL(u(p.photo),location.href).href:undefined};
+  el('ld').textContent=JSON.stringify(ld);
 }
 
 function render(rows){
@@ -317,13 +451,13 @@ function render(rows){
   const by=s=>rows.filter(r=>r.section.toLowerCase()===s);
   const p=Object.fromEntries(by('profile').map(r=>[r.title.toLowerCase(),r.text]));
   const name=p.name||'',parts=name.split(/\s+/).filter(Boolean);
-  document.title=name?name+' | Portfolio':'Portfolio';
   $('[data-name]').forEach(e=>e.textContent=name);
   el('ini').textContent=parts.length?(parts[0][0]+(parts.length>1?parts[parts.length-1][0]:'')).toUpperCase():'';
   el('n1').textContent=parts.length?parts[0]+(parts.length>1?'':'.'):'';
   el('n2').textContent=parts.length>1?parts.slice(1).join(' ')+'.':'';
   const ph=el('photo');
-  if(p.photo&&web(p.photo)){ph.hidden=false;ph.onerror=()=>{ph.hidden=true};ph.alt=name;ph.src=p.photo}else ph.hidden=true;
+  const lg=el('lgimg'),ok=p.photo&&web(p.photo);
+  if(ok){ph.hidden=false;ph.onerror=()=>{ph.hidden=true};ph.alt=name;ph.src=u(p.photo);lg.onload=()=>{lg.hidden=false};lg.onerror=()=>{lg.hidden=true};lg.src=u(p.photo)}else{ph.hidden=true;lg.hidden=true}
   el('headline').textContent=p.headline||'';
   el('loc').textContent=p.location?'Based in '+p.location:'';
   el('loc').hidden=!p.location;
@@ -332,6 +466,10 @@ function render(rows){
   const st=by('stat');
   el('stats').innerHTML=st.map(r=>`<div><b>${esc(r.title)}</b><span>${esc(r.text)}</span></div>`).join('');
   roles=by('typed').map(r=>r.title).filter(Boolean);if(!roles.length&&p.role)roles=[p.role];startTyping();
+
+  // marquee of skills
+  const tk=[...new Set(by('skill').flatMap(r=>list(r.text)))].slice(0,30),mi=tk.map(s=>`<span>${esc(s)}</span>`).join('');
+  el('marq').hidden=!tk.length;el('mt').innerHTML=tk.length?`<div class="mi">${mi}</div><div class="mi">${mi}</div>`:'';
 
   // work
   const pr=by('project'),cats=[...new Set(pr.flatMap(r=>list(r.subtitle)))];
@@ -364,23 +502,12 @@ function render(rows){
   // contact
   const line=(label,val,href,copy)=>val?`<div class="cr"><div><small>${label}${copy?' (click to copy)':''}</small>${href?`<a href="${esc(href)}"${http(href)?' target="_blank" rel="noopener"':''}>${esc(val)}</a>`:`<span class="v">${esc(val)}</span>`}</div>${copy?`<button class="cp" data-copy="${esc(val)}">Copy</button>`:''}</div>`:'';
   el('contacts').innerHTML=line('Email',p.email,p.email&&'mailto:'+p.email,1)+line('Phone',p.phone,p.phone&&'tel:'+p.phone.replace(/\s/g,''),1)+line('LinkedIn',http(p.linkedin)?p.linkedin:'',p.linkedin)+line('Address',p.address);
+  seo(p,by);
+  initFx();
   $('[data-copy]').forEach(b=>b.onclick=()=>{
     const done=m=>{b.textContent=m;setTimeout(()=>b.textContent='Copy',1800)};
     const fallback=()=>{const v=b.closest('.cr').querySelector('a,.v'),s=getSelection(),g=document.createRange();g.selectNodeContents(v);s.removeAllRanges();s.addRange(g);done('Press Ctrl+C')};
     (navigator.clipboard?navigator.clipboard.writeText(b.dataset.copy).then(()=>done('Copied')).catch(fallback):Promise.resolve(fallback()))});
-}
-
-// load: cached copy first, then the live sheet; the built-in backup only if the sheet fails
-const def=DEFAULT.map(r=>Object.fromEntries(KEYS.map((k,i)=>[k,r[i]||''])));
-const sid=(SHEET_URL.match(/\/d\/([\w-]+)/)||[])[1];
-el('yr').textContent=new Date().getFullYear();
-let cached=null;try{cached=sid&&JSON.parse(localStorage.getItem('pf:'+sid))}catch(e){}
-if(cached){render(cached);route()}else if(!sid){render(def);route()}
-if(sid){
-  const timeout=new Promise((_,rej)=>setTimeout(()=>rej(Error('Timed out')),9000));
-  Promise.race([fetch(`https://docs.google.com/spreadsheets/d/${sid}/gviz/tq?tqx=out:csv&headers=1&sheet=Data&t=${Date.now()}`).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.text()}),timeout])
-   .then(t=>{const d=toRows(t);render(d);route();try{localStorage.setItem('pf:'+sid,JSON.stringify(d))}catch(e){}})
-   .catch(e=>{console.warn('Could not load the sheet:',e.message);if(!cached){render(def);route()}});
 }
 
 // interactions
@@ -394,6 +521,58 @@ addEventListener('keydown',e=>{if(e.key==='Escape')el('lb').hidden=true});
 addEventListener('hashchange',route);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$('.links a.l,.links a').forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 $('main section').forEach(s=>io.observe(s));
+
+// ---------- effects ----------
+const fx=document.documentElement.getAttribute('data-fx')||'full';
+el('fxs').textContent=fx==='full'?'Full':'Reduced';
+el('fxbtn').onclick=()=>{try{localStorage.setItem('pf-fx',fx==='full'?'lite':'full')}catch(e){}location.reload()};
+function countUp(t){const b=t.querySelector('b')||t,s=b.textContent.trim(),m=s.match(/^(\d+(?:\.\d+)?)(.*)$/);if(!m)return;
+  const end=parseFloat(m[1]),dec=(m[1].split('.')[1]||'').length,suf=m[2],t0=performance.now();
+  (function f(n){const k=Math.min(1,(n-t0)/1100);b.textContent=(end*(1-Math.pow(1-k,3))).toFixed(dec)+suf;if(k<1)requestAnimationFrame(f);else b.textContent=s})(t0)}
+const rio=!PRE&&'IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;const t=e.target;rio.unobserve(t);t.classList.add('in');if(t.dataset.cnt)countUp(t);
+  setTimeout(()=>{t.classList.remove('rv','in');t.style.transitionDelay=''},1200)}),{threshold:.1,rootMargin:'0px 0px -6% 0px'}):null;
+function initFx(){
+  if(PRE||fx!=='full'||!rio)return;
+  $('main .k,main .h,.whead>p,.pc,.jr,.box,.quote,.cr,.acols,.facts,.bigstat,.stats>div,.sub').forEach((t,i)=>{
+    if(t.dataset.fxd)return;t.dataset.fxd=1;t.classList.add('rv');t.style.transitionDelay=(i%4)*70+'ms';
+    if(t.matches('.stats>div,.bigstat'))t.dataset.cnt=1;rio.observe(t)});
+}
+if(!PRE){
+  if(fx==='full'){const big=el('big');big.innerHTML=[...big.textContent].map(c=>`<span class="lt">${c}</span>`).join('')}
+  initFx();
+  const prog=el('prog'),de=document.documentElement;
+  addEventListener('scroll',()=>{prog.style.transform='scaleX('+(de.scrollTop/((de.scrollHeight-de.clientHeight)||1))+')'},{passive:true});
+  if(matchMedia('(pointer: fine)').matches){
+    const gl=el('glow');let raf=0;
+    addEventListener('mousemove',e=>{
+      if(raf)return;raf=requestAnimationFrame(()=>{raf=0;
+        gl.style.opacity=1;gl.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)';
+        const c=e.target.closest&&e.target.closest('.pc,.box,.cr');
+        if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}
+        if(fx==='full'){
+          const b=el('big');b.style.setProperty('--px',((e.clientX/innerWidth-.5)*-28)+'px');b.style.setProperty('--py',((e.clientY/innerHeight-.5)*-14)+'px');
+          const m=e.target.closest&&e.target.closest('.btn');
+          if(m){const r=m.getBoundingClientRect();m.style.transform='translate('+(e.clientX-r.left-r.width/2)*.18+'px,'+(e.clientY-r.top-r.height/2)*.3+'px)'}
+        }})});
+    document.addEventListener('mouseout',e=>{const m=e.target.closest&&e.target.closest('.btn');if(m)m.style.transform=''});
+    document.documentElement.addEventListener('mouseleave',()=>{gl.style.opacity=0});
+  }
+}
+
+// load: last saved copy (or the built-in backup) first, then the live sheet
+const def=DEFAULT.map(r=>Object.fromEntries(KEYS.map((k,i)=>[k,r[i]||''])));
+const sid=(SHEET_URL.match(/\/d\/([\w-]+)/)||[])[1];
+el('yr').textContent=new Date().getFullYear();
+let cached=null;try{cached=sid&&!PRE&&JSON.parse(localStorage.getItem('pf:'+sid))}catch(e){}
+render(cached||def);route();
+if(sid&&!PRE){
+  const timeout=new Promise((_,rej)=>setTimeout(()=>rej(Error('Timed out')),9000));
+  Promise.race([fetch(`https://docs.google.com/spreadsheets/d/${sid}/gviz/tq?tqx=out:csv&headers=1&sheet=Data&t=${Date.now()}`).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.text()}),timeout])
+   .then(t=>{const d=toRows(t);render(d);route();try{localStorage.setItem('pf:'+sid,JSON.stringify(d))}catch(e){}})
+   .catch(e=>console.warn('Could not load the sheet:',e.message));
+}
+
 </script>
 </body>
 </html>
