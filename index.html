@@ -8,12 +8,16 @@
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta name="author" content="Aman Srivastava">
 <meta name="theme-color" content="#0a0a0b">
+<link rel="canonical" href="https://spiderak.github.io/portfolio/">
+<meta property="og:url" content="https://spiderak.github.io/portfolio/">
+<meta property="og:image" content="https://spiderak.github.io/portfolio/profile.png">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Aman Srivastava">
 <meta property="og:locale" content="en_IN">
 <meta id="m-ogt" property="og:title" content="Aman Srivastava | MIS &amp; IT Expert in New Delhi">
 <meta id="m-ogd" property="og:description" content="MIS and IT professional in the development and NGO sector. Skills: KoboToolbox, REDCap, Google Forms, Microsoft Forms. Based in New Delhi, India.">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://spiderak.github.io/portfolio/profile.png">
 <meta id="m-twt" name="twitter:title" content="Aman Srivastava | MIS &amp; IT Expert in New Delhi">
 <meta id="m-twd" name="twitter:description" content="MIS and IT professional in the development and NGO sector. Skills: KoboToolbox, REDCap, Google Forms, Microsoft Forms. Based in New Delhi, India.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23ff4d17'/%3E%3Ctext x='32' y='41' font-family='Arial,sans-serif' font-weight='700' font-size='26' text-anchor='middle' fill='white'%3EAS%3C/text%3E%3C/svg%3E">
@@ -435,7 +439,7 @@ function seo(p,by){
   const org=((by('experience')[0]||{}).subtitle||'').split(',')[0].trim();
   const edu=by('education').map(r=>r.subtitle).filter(s=>/university|college|institute/i.test(s));
   const onweb=/^https?:$/.test(location.protocol);
-  if(onweb){let c=document.querySelector('link[rel=canonical]');if(!c){c=document.createElement('link');c.rel='canonical';document.head.appendChild(c)}c.href=location.origin+location.pathname}
+  if(onweb){let c=document.querySelector('link[rel=canonical]');if(!c){c=document.createElement('link');c.rel='canonical';document.head.appendChild(c)}c.href=location.origin+location.pathname;const ou=document.querySelector('meta[property="og:url"]');if(ou)ou.content=c.href}
   const ld={'@context':'https://schema.org','@type':'Person',name,jobTitle:p.role||undefined,description:p.headline||undefined,
     address:city?{'@type':'PostalAddress',addressLocality:city,addressCountry:country||undefined}:undefined,
     worksFor:org?{'@type':'Organization',name:org}:undefined,
